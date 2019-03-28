@@ -2,8 +2,10 @@
 
 
 ## Why Attack Surface Analyzer	
-Attack Surface Analyzer (ASA) is a Microsoft-developed Security tool that analyzes the attack surface of a Windows 10, Linux or MacOS system and reports on system changes with potential security implications introduced by the installation of software or by misconfiguration.  The tool provided analysis has proven to be valuable in identifying additional items to be considered in a threat model and detecting specific areas for additional fuzz testing.
+Attack Surface Analyzer (ASA) is a Microsoft-developed Security tool that analyzes the attack surface of a Windows 10, Linux or MacOS system and reports on system changes with potential security implications introduced by the installation of software or by misconfiguration.  Attack Surface Analyzer 1.0 [classic](https://www.microsoft.com/en-us/download/details.aspx?id=24487) is still available though no longer supported has been valuable to software developers and IT security personnel for years in helping detect key system changes that may occur from software installation. 
 
+Attack Surface Analyzer 2.0 is a rewrite from the ground up on Microsoft .NET Core and uses Electron UI for the GUI version and is offered as open source for contribution and customization.  Note: the official or master branch of the code is still managed by Microsoft.  
+ 
 ### Typical users of ASA:
 * Test and Development Engineers to view changes to the aggregate attack surface caused by their product to reduce unintended changes in the final product and ensure accurate communication to customers regarding impact.
 * IT Security Auditors during threat risk reviews can evaluate the risk presented by a particular piece of software installed on the system.
