@@ -1,6 +1,4 @@
-# FAQ's
-
-## Quick Hits
+# Quick Hits
 * Attack Surface Analyzer requires administrator privileges to accurately gather system data.
 * Due to limitations in functionality of Server Core available, only the command line option is likely to be fully supported.
 * The tool has very high CPU and memory demands, and often takes a considerable amount of time to complete. 
