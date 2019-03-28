@@ -79,7 +79,7 @@ Additional OS compatibility for .NET Core is located here https://github.com/dot
 Due to limitations in functionality of Server Core available, only the command line option is likely to be fully supported. 
 
 ## Installation
-The application does not come with an installation program but binaries are provided with each master branch update for convenience and can be downloaded for immediate use or you may build the source code and run it.
+The application does not come with an installation program but binaries are provided with each master branch update for convenience and can be downloaded for immediate use or you may build the source code and run it.  Pre-built binaries are located under the source folder "bin".
 
 Installing Attack Surface Analyzer via NuGet
 Figure 2: Manage NuGet Packages for your solution
@@ -90,6 +90,9 @@ ATSAN does not add or change any environment variables.
 
 ## For Previous Users of Attack Surface Analyzer
 Note that .cab files generated from versions of Attack Surface Analyzer are not compatible with Attack Surface Analyzer 2.0. You will need to run a new baseline and product scan to perform the analysis. 
+
+# Support
+For submitting defects, just use the standard Github Issues link.  For issues that are deemed security related, please include the tag "security".  If you believe the code or product may cause a critical vulnerability or zero day, please contact us directly at asasupport@microsoft.com instead of posting the issue immediately to protect others until a fix is available.
 
 
 
