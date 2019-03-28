@@ -92,7 +92,7 @@ ASA does not add or change any environment variables.
 Note that .cab files generated from versions of Attack Surface Analyzer are not compatible with Attack Surface Analyzer 2.0. You will need to run a new baseline and product scan to perform the analysis. 
 
 # Support
-For submitting defects, just use the standard Github Issues link.  For issues that are deemed security related, please include the tag "security".  If you believe the code or product may cause a critical vulnerability or zero day, please contact us directly at asasupport@microsoft.com instead of posting the issue immediately to protect others until a fix is available.
+For submitting defects, just use the standard Github Issues link.  For issues that are deemed security related, please include the tag "security".  For any issues affecting the code base or product release bits that you believe includes a critical security vulnerability, please contact us at email address: secure@microsoft.com and include "Microsoft Attack Surface Analyzer" with a detailed explanation of the concern rather than post it on the Issues page of this site.  Thank you!
 
 
 
