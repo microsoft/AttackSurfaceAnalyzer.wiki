@@ -16,6 +16,10 @@ Attack Surface Analyzer 2.0 is a rewrite from the ground up on Microsoft .NET Co
 2. Another key use for the tool is in ensuring your software development process and products are following best practices for least privilege and reducing the attack surface for your customers by providing evidence, to your security and release teams, that your code does only what it claims.  Maintaining customer trust is one reason why it is recommended from the [Microsoft SDL Practices](https://www.microsoft.com/en-us/securityengineering/sdl/practices).
 
 ## System Requirements
+
+### Operating System Support
+Add detail here.
+
 Due to limitations in functionality of Server Core available, only the command line option is fully supported. 
 
 ## Installation
@@ -23,34 +27,30 @@ The application does not come with an installation program but binaries are prov
 
 Installing Attack Surface Analyzer via NuGet
 Figure 2: Manage NuGet Packages for your solution
-1.	Enter the package name you want to use, e.g. “Microsoft.Security.AttackSurfaceAnalyzer2” and click “Install”
+Enter the package name you want to use, e.g. “Microsoft.Security.AttackSurfaceAnalyzer2” and click “Install”
 
 Other Installation Information
-•	ATSAN does not add or change any environment variables.
+* ATSAN does not add or change any environment variables.
 
 ## For Previous Users of Attack Surface Analyzer
 Note that .cab files generated from versions of Attack Surface Analyzer are not compatible with Attack Surface Analyzer 2.0. You will need to run a new baseline and product scan to perform the analysis. 
 
-## How to Run Attack Surface Analyzer
+# How to Run Attack Surface Analyzer
 
+## Overview
 Attack Surface Analyzer 2.0 comes with both a command line (CLI) or an Electron-based graphical (GUI) option making it easy to use as part of a testing or release script or for standalone use. When using it, you create “snapshots” before and after you install the target software under consideration for analysis.  A clean initial system with minimal additional software is ideal, but not required.  Snapshots are stored in a local SQLite database and used to generate reports of system changes. 
 
 You can also scan for changes after the software is used or while it is running to potentially capture additional changes made to the system.
 
 Note: Attack Surface Analyzer requires administrator privileges to accurately gather system data.
 
-## How to Run Attack Surface Analyzer
-
-When running a Software Component Attack Surface Analysis, ASA will perform the most effective analysis if you run a scan on a system after the installation of the operating system and any required updates before you’ve installed your product or any of its dependencies. It is strongly recommended that no software, other than programs provided by the operating system installation, should be present on the machine. Running a scan when your machine is in this state you will provide a reliable reference that is referred to as a baseline scan.  Subsequent scans that are run following the baseline scan and are called product scans and will allow you to use ASA most effectively by comparing your later scans to the baseline scan.
-
-The basic steps for running Attack Surface Analyzer are: 
-1.	Take a baseline scan on a clean machine. (See Collecting Data from the UI.)  
-2.	Install and run your product or application.
-3.	Take a product scan. (See Collecting Data from the UI.)
-4.	Run data analysis. (See Analyzing Data from the UI.)
+### The basic steps for running Attack Surface Analyzer are: 
+1. Take a baseline scan on a clean machine. (See Collecting Data from the UI.)  
+2. Install and run your product or application.
+3. Take a product scan. (See Collecting Data from the UI.)
+4. Run data analysis. (See Analyzing Data from the UI.)
 
 The assumption is that both data collection and data analysis will be run on the same machine. 
-If you choose not to use the GUI, ATSAN can be run from the command prompt.
 
 ## Running ASA from the GUI
 To run ASA, navigate to the Attack Surface Analyzer program from Start. Right-click Attack Surface Analyzer, and select Run as administrator from the context menu that appears. The screen depicted in Figure 1 will be displayed.
