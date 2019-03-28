@@ -22,13 +22,13 @@ Attack Surface Analyzer 2.0 is a rewrite from the ground up on Microsoft .NET Co
 ### Operating System Support
 
 ASA is tested on Windows 10, Ubuntu and MacOS systems.  Dependencies are primarily .NET Core 2.2 and Electron UI which are both packaged as part of the project build and download.  No other systems are tested at present but .NET Core is supported on the following versions of Windows:
-•	Windows 7 SP1
-•	Windows 8.1
-•	Windows 10 Anniversary Update (version 1607) or later versions
-•	Windows Server 2008 R2 SP1 (Full Server or Server Core)
-•	Windows Server 2012 SP1 (Full Server or Server Core)
-•	Windows Server 2012 R2 (Full Server or Server Core)
-•	Windows Server 2016 or later versions (Full Server, Server Core, or Nano Server)
+* Windows 7 SP1
+* Windows 8.1
+* Windows 10 Anniversary Update (version 1607) or later versions
+* Windows Server 2008 R2 SP1 (Full Server or Server Core)
+* Windows Server 2012 SP1 (Full Server or Server Core)
+* Windows Server 2012 R2 (Full Server or Server Core)
+* Windows Server 2016 or later versions (Full Server, Server Core, or Nano Server)
 
 and additional OS compatibility for .NET Core is located here https://github.com/dotnet/core/blob/master/release-notes/2.2/2.2-supported-os.md.
 
