@@ -80,26 +80,12 @@ To run ASA, navigate to the Attack Surface Analyzer program from where it was do
 
 ## Running ASA from the Command Line
 
-### Collecting Data from the Command Line
-* Various command arguments are available when running asa.exe from the command prompt. The list of supported arguments can be viewed by entering asa.exe /? at an elevated command prompt. For this example, we will take the defaults. 
-* Open an elevated command prompt.
-* Navigate to the ASA installation folder. Program files for ASA are installed in the %Program Files%\Microsoft\Attack Surface Analyzer directory by default. Alternatively you can specify these commands using the fully-qualified pathname of the executable. In either case, no data is written to the installation folder.
-* Run asa.exe using the following syntax to perform data collection.  Scanning should never be run on live production servers since it can severely degrade the performance of the system. Note the name of the .cab file that is generated. (By default, this is saved into the Attack Surface Analyzer folder in the logged-on user’s profile folder but this can be overridden using the /outdir switch.) This .cab file will serve as your baseline scan.
-* asa.exe [/outdir <directory>]
-* Install the product or applications necessary to configure the machine, enabling as many options as possible. Be sure to include options that you perceive may increase the attack surface of the machine. Examples of increasing the attack surface are:
-* The product installation requests to install a Windows service.
-* The product installation includes an option to enable access through the Windows Firewall.
-* The product installs drivers or attempts other operations in kernel mode.
-* Run the newly installed products or applications following typical user scenarios.
-* Run asa.exe. Your product should be running at the time you take the scan. Scanning should never be run on live production servers since it can severely degrade the performance of the system. Again note the name of the .cab file that is generated. This file will serve as your product scan.
+The CLI version of the tool comes with built-in help using a help parameter i.e. "AttackSurfaceAnalyzer" with no arguments which lists all top level argument options or "AttackSurfaceAnalzer help " <command> <enter> where <command> is one of the value listed when arguments are supplied like "help collect".
 
-After you’ve finished collecting your baseline and product scans, run the following from the installation directory while your process/product is running: 
-Analyzer.exe <productcab> /Baseline <baselinecab> 
-Note that the <baselinecab> and <productcab> arguments represent the paths to the baseline and product scans respectively.
-Example: 
-	Analyzer.exe "%USERPROFILE%\Attack Surface Analyzer\Product.cab" /Baseline "%USERPROFILE%\Attack Surface Analyzer\Baseline.cab" 
+Follow the same general procedures for the GUI application.
 
-Note that analyzer has very high CPU and memory demands, and often takes a considerable amount of time to complete. Analyses should never be run on live production servers since it can severely degrade the performance of the system.
+## Performance Considerations
+Note that analyzer has very high CPU and memory demands, and often takes a considerable amount of time to complete. Analyses should never be run on live production servers since it can severely degrade the performance of the system.  Use of the file system or registry (on Windows systems) will add significant time to the collection and analysis.
 
 
 
