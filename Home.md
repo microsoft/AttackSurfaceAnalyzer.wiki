@@ -2,9 +2,9 @@
 
 
 ## Why Attack Surface Analyzer	
-Attack Surface Analyzer (ATSAN) is a Microsoft-developed Security tool that analyzes the attack surface of a Windows 10, Linux or MacOS system and reports on system changes with potential security implications introduced by the installation of software or by misconfiguration.  The tool provided analysis has proven to be valuable in identifying additional items to be considered in a threat model and detecting specific areas for additional fuzz testing.
+Attack Surface Analyzer (ASA) is a Microsoft-developed Security tool that analyzes the attack surface of a Windows 10, Linux or MacOS system and reports on system changes with potential security implications introduced by the installation of software or by misconfiguration.  The tool provided analysis has proven to be valuable in identifying additional items to be considered in a threat model and detecting specific areas for additional fuzz testing.
 
-### Typical users of ATSAN:
+### Typical users of ASA:
 * Test and Development Engineers to view changes to the aggregate attack surface caused by their product to reduce unintended changes in the final product and ensure accurate communication to customers regarding impact.
 * IT Security Auditors during threat risk reviews can evaluate the risk presented by a particular piece of software installed on the system.
 * IT Security Incident Responders gain a better understanding of the state of a system’s security. 
@@ -28,7 +28,7 @@ Other Installation Information
 •	ATSAN does not add or change any environment variables.
 
 ## For Previous Users of Attack Surface Analyzer
-Note that .cab files generated from versions of Attack Surface Analyzer also called ASA are not compatible with Attack Surface Analyzer 2.0 or ATSAN. You will need to run a new baseline and product scan to perform the analysis. 
+Note that .cab files generated from versions of Attack Surface Analyzer are not compatible with Attack Surface Analyzer 2.0. You will need to run a new baseline and product scan to perform the analysis. 
 
 ## How to Run Attack Surface Analyzer
 
@@ -40,7 +40,7 @@ Note: Attack Surface Analyzer requires administrator privileges to accurately ga
 
 ## How to Run Attack Surface Analyzer
 
-When running a Software Component Attack Surface Analysis, ATSAN will perform the most effective analysis if you run a scan on a system after the installation of the operating system and any required updates before you’ve installed your product or any of its dependencies. It is strongly recommended that no software, other than programs provided by the operating system installation, should be present on the machine. Running a scan when your machine is in this state you will provide a reliable reference that is referred to as a baseline scan.  Subsequent scans that are run following the baseline scan and are called product scans and will allow you to use ATSAN most effectively by comparing your later scans to the baseline scan.
+When running a Software Component Attack Surface Analysis, ASA will perform the most effective analysis if you run a scan on a system after the installation of the operating system and any required updates before you’ve installed your product or any of its dependencies. It is strongly recommended that no software, other than programs provided by the operating system installation, should be present on the machine. Running a scan when your machine is in this state you will provide a reliable reference that is referred to as a baseline scan.  Subsequent scans that are run following the baseline scan and are called product scans and will allow you to use ASA most effectively by comparing your later scans to the baseline scan.
 
 The basic steps for running Attack Surface Analyzer are: 
 1.	Take a baseline scan on a clean machine. (See Collecting Data from the UI.)  
@@ -51,8 +51,8 @@ The basic steps for running Attack Surface Analyzer are:
 The assumption is that both data collection and data analysis will be run on the same machine. 
 If you choose not to use the GUI, ATSAN can be run from the command prompt.
 
-## Running ATSAN from the GUI
-To run ATSAN , navigate to the Attack Surface Analyzer program from Start. Right-click Attack Surface Analyzer, and select Run as administrator from the context menu that appears. The screen depicted in Figure 1 will be displayed.
+## Running ASA from the GUI
+To run ASA, navigate to the Attack Surface Analyzer program from Start. Right-click Attack Surface Analyzer, and select Run as administrator from the context menu that appears. The screen depicted in Figure 1 will be displayed.
 
 ### Collecting Data from the UI
 * Select Scan located from the top menu or Start Scan from the home page. Scanning should never be run on live production servers since it can severely degrade the performance of the system.
