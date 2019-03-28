@@ -36,23 +36,25 @@ The assumption is that both data collection and data analysis will be run on the
 elements are collected in the baseline and subsequent scans.
 
 ## Running ASA from the GUI
-To run ASA, navigate to the Attack Surface Analyzer program from where it was downloaded and placed. Right-click Attack Surface Analyzer, and select Run as administrator from the context menu that appears. 
+To run ASA, navigate to the Attack Surface Analyzer program from where it was downloaded and placed. Right-click AttackSurfaceAnalyzerGUI e.g. for Windows, and select Run as administrator from the context menu that appears. For Linux and MacOS, ensure the user account is an administrator and the files are located in an appropriate administrator folder to run it as needed.
 
-### Collecting Data from the UI
+### Collecting Data
 * Select Scan located from the top menu or Start Scan from the home page. **Note**: Scanning should never be run on live production servers since it can severely degrade the performance of the system.
 * There are two options for collection of data: Static or Live.  Static is selected by default and will collect indicated information for analysis.
 * For a Live snapshot enter the directory you want monitored and click Scan. 
 * ASA will take a snapshot of your system state and store this information in a local SQLite file. This initial scan is called the baseline scan. Be sure to name note the datetime for future reference. You will see the Scan page update indicating collection status. 
-* Install your product or applications necessary to configure the machine enabling as many options as possible. Be sure to include options that you perceive may increase the attack surface of the machine. The baseline and product scans are now available to be analyzed. 
+* Install your product or applications necessary to configure the machine enabling as many options as possible. Be sure to include options that you perceive may increase the attack surface of the machine. The baseline and product scans are now available to be analyzed for results. 
+
+### Analyzing Results
 * Select the Results menu from the top, then select the baseline and product scan to analyze and compare against.  Collection elements that have results will be indicated.  Use the collection filter to select what to view from the analysis.  Use the More button to see additional results on the right.
-* Use the identified changes to determine impact, severity and policy for the same.
+* Review the identified changes to determine impact, severity and policy for the same.
 * You can either analyze the results on the computer where you generated your scan, export the results to a JSON file or copy the SQLite file to another computer for analysis. 
 
 ## Running ASA from the Command Line
 
-The CLI version of the tool comes with built-in help using a help parameter i.e. "AttackSurfaceAnalyzer" with no arguments which lists all top level argument options or "AttackSurfaceAnalzer help " <command> <enter> where <command> is one of the value listed when arguments are supplied like "help collect".
+The CLI version of the tool comes with built-in help using a help parameter i.e. run AttackSurfaceAnalyzerCLI.exe with no arguments which lists all top level argument options or "AttackSurfaceAnalzerCLI help " <command> <enter> where <command> is one of the value listed when arguments are supplied e.g. "AttackSurfaceAnalzerCLI help collect".  To run the program, open a shell as an administrator on Windows or for Linux and MacOS, use a SUDO user account or ensure and the files are located in an appropriate administrator folder respectively.
 
-Follow the same general procedures for the GUI application.
+Follow the same general baseline and product snapshot procedures for the GUI application.
 
 ## Performance Considerations
 Note that analyzer has very high CPU and memory demands, and often takes a considerable amount of time to complete. Analyses should never be run on live production servers since it can severely degrade the performance of the system.  Use of the file system or registry (on Windows systems) will add significant time to the collection and analysis.
