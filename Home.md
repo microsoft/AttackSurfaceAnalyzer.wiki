@@ -57,35 +57,26 @@ You can also scan for changes after the software is used or while it is running 
 Note: Attack Surface Analyzer requires administrator privileges to accurately gather system data.
 
 ### The basic steps for running Attack Surface Analyzer are: 
-1. Take a baseline scan on a clean machine. (See Collecting Data from the UI.)  
-2. Install and run your product or application.
-3. Take a product scan. (See Collecting Data from the UI.)
-4. Run data analysis. (See Analyzing Data from the UI.)
+1. Take a baseline scan on a clean machine. 
+2. Install and run your product or application.  Optionally make these two separate scans to distinguish between install vs run changes that are made.
+3. Take a product scan. 
+4. Run data analysis. 
 
-The assumption is that both data collection and data analysis will be run on the same machine. 
+The assumption is that both data collection and data analysis will be run on the same machine and that the same
+elements are collected in the baseline and subsequent scans.
 
 ## Running ASA from the GUI
-To run ASA, navigate to the Attack Surface Analyzer program from Start. Right-click Attack Surface Analyzer, and select Run as administrator from the context menu that appears. The screen depicted in Figure 1 will be displayed.
+To run ASA, navigate to the Attack Surface Analyzer program from where it was downloaded and placed. Right-click Attack Surface Analyzer, and select Run as administrator from the context menu that appears. 
 
 ### Collecting Data from the UI
-* Select Scan located from the top menu or Start Scan from the home page. Scanning should never be run on live production servers since it can severely degrade the performance of the system.
-* There are two options for collection of data: Static or Live.  
-* Static is selected by default and will collect indicated information for analysis.
-* Confirm the directory and filename where you want the Attack Surface data to be saved and click Run Scan. You will see Figure 2 Collecting Data Screen. ATSAN will take a snapshot of your system state and store this information in a Microsoft Cabinet (.cab) file. This initial scan is called the baseline scan. Be sure to note the name and location of this file for future reference. At the completion of your product scan, the screen depicted in Figure 3 will be displayed.
-* Install your product or applications necessary to configure the machine enabling as many options as possible. Be sure to include options that you perceive may increase the attack surface of the machine. Examples of increasing the attack surface are:
-* After installing and running your products or applications, run a scan as described in Step 1. Your product should be running at the time you take the scan. This subsequent scan is called the product scan. 
-
-The baseline and product scans are now available to be analyzed. You can either analyze the results on the computer where you generated your scan, or copy the .cab files to another computer for analysis. 
-
-### Analyzing Data from the UI
-1. At the completion of your product scan, the screen depicted in Figure 3 will be displayed.
-2. Select Generate standard attack surface report.
-3. Specify your baseline scan and product scan .cab files. Double-check the paths for both scans. 
-4. Your product/process should be running. 
-5. Click Generate Report to produce the report.
-6. At the conclusion of the report generation, the HTML page shown in Figure 5 will open.
-
-See the Analysis of Attack Surface Analyzer Output section of this Getting Started Guide for more details on the information produced by your analysis.
+* Select Scan located from the top menu or Start Scan from the home page. **Note**: Scanning should never be run on live production servers since it can severely degrade the performance of the system.
+* There are two options for collection of data: Static or Live.  Static is selected by default and will collect indicated information for analysis.
+* For a Live snapshot enter the directory you want monitored and click Scan. 
+* ASA will take a snapshot of your system state and store this information in a local SQLite file. This initial scan is called the baseline scan. Be sure to name note the datetime for future reference. You will see the Scan page update indicating collection status. 
+* Install your product or applications necessary to configure the machine enabling as many options as possible. Be sure to include options that you perceive may increase the attack surface of the machine. The baseline and product scans are now available to be analyzed. 
+* Select the Results menu from the top, then select the baseline and product scan to analyze and compare against.  Collection elements that have results will be indicated.  Use the collection filter to select what to view from the analysis.  Use the More button to see additional results on the right.
+* Use the identified changes to determine impact, severity and policy for the same.
+* You can either analyze the results on the computer where you generated your scan, export the results to a JSON file or copy the SQLite file to another computer for analysis. 
 
 ## Running ASA from the Command Line
 
