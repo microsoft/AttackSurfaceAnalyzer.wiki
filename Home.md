@@ -30,7 +30,7 @@ ASA is tested on Windows 10, Ubuntu and MacOS systems.  Dependencies are primari
 * Windows Server 2012 R2 (Full Server or Server Core)
 * Windows Server 2016 or later versions (Full Server, Server Core, or Nano Server)
 
-and additional OS compatibility for .NET Core is located here https://github.com/dotnet/core/blob/master/release-notes/2.2/2.2-supported-os.md.
+Additional OS compatibility for .NET Core is located here https://github.com/dotnet/core/blob/master/release-notes/2.2/2.2-supported-os.md.
 
 Due to limitations in functionality of Server Core available, only the command line option is likely to be fully supported. 
 
