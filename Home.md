@@ -8,21 +8,31 @@ Attack Surface Analyzer 1.0 [classic](https://www.microsoft.com/en-us/download/d
 
 Attack Surface Analyzer 2.0 is a rewrite from the ground up on Microsoft .NET Core and uses Electron UI for the GUI version and is offered as open source for contribution and customization.  Note: the official or master branch of the code is still managed by Microsoft.  
  
+### Scenarios
+1. Attack Surface Analyzer can help identify potential security risks exposed through changes to services, user accounts, files, network ports, certificate stores, and the system registry.  It also includes some support for “live” monitoring of certain system changes (i.e. file system and registry).
+2. Another key use for the tool is in ensuring your software development process and products are following best practices for least privilege and reducing the attack surface for your customers by providing evidence, to your security and release teams, that your code does only what it claims.  Maintaining customer trust is one reason why it is recommended from the [Microsoft SDL Practices](https://www.microsoft.com/en-us/securityengineering/sdl/practices).
+
 ### Typical users of ASA:
 * Test and Development Engineers to view changes to the aggregate attack surface caused by their product to reduce unintended changes in the final product and ensure accurate communication to customers regarding impact.
 * IT Security Auditors during threat risk reviews can evaluate the risk presented by a particular piece of software installed on the system.
 * IT Security Incident Responders gain a better understanding of the state of a system’s security. 
 
-### Scenarios
-1. Attack Surface Analyzer can help identify potential security risks exposed through changes to services, user accounts, files, network ports, certificate stores, and the system registry.  It also includes some support for “live” monitoring of certain system changes (i.e. file system and registry).
-2. Another key use for the tool is in ensuring your software development process and products are following best practices for least privilege and reducing the attack surface for your customers by providing evidence, to your security and release teams, that your code does only what it claims.  Maintaining customer trust is one reason why it is recommended from the [Microsoft SDL Practices](https://www.microsoft.com/en-us/securityengineering/sdl/practices).
-
 ## System Requirements
 
 ### Operating System Support
-Add detail here.
 
-Due to limitations in functionality of Server Core available, only the command line option is fully supported. 
+ASA is tested on Windows 10, Ubuntu and MacOS systems.  Dependencies are primarily .NET Core 2.2 and Electron UI which are both packaged as part of the project build and download.  No other systems are tested at present but .NET Core is supported on the following versions of Windows:
+•	Windows 7 SP1
+•	Windows 8.1
+•	Windows 10 Anniversary Update (version 1607) or later versions
+•	Windows Server 2008 R2 SP1 (Full Server or Server Core)
+•	Windows Server 2012 SP1 (Full Server or Server Core)
+•	Windows Server 2012 R2 (Full Server or Server Core)
+•	Windows Server 2016 or later versions (Full Server, Server Core, or Nano Server)
+
+and additional OS compatibility for .NET Core is located here https://github.com/dotnet/core/blob/master/release-notes/2.2/2.2-supported-os.md.
+
+Due to limitations in functionality of Server Core available, only the command line option is likely to be fully supported. 
 
 ## Installation
 The application does not come with an installation program but binaries are provided with each master branch update for convenience and can be downloaded for immediate use or you may build the source code and run it.
