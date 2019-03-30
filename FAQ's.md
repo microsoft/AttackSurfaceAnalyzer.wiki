@@ -5,3 +5,13 @@
 * Analyses should never be run on live production servers since it can severely degrade the performance of the system. 
 * Use of the file system or registry (on Windows systems) will add significant time to the collection and analysis.
 * The older classic version of the tool produced .cab files which are not compatible with this rewritten version which stores results in a local SQLite db file.
+
+## How do I run Attack Surface Analyzer GUI as root on Mac OS?
+
+Unfortunately running as administrator on OS X is currently a little complicated, but we are investigating on improving it. [#12](https://github.com/Microsoft/AttackSurfaceAnalyzer/issues/12)
+
+This example uses the `AttackSurfaceAnalyzerGui-macos-2.0.14-beta+cd32f380ac.tar.gz` release.
+
+- Open terminal in the directory you downloaded `AttackSurfaceAnalyzerGui-macos-2.0.14-beta+cd32f380ac.tar.gz`
+- Run `tar xzvf AttackSurfaceAnalyzerGui-macos-2.0.14-beta+cd32f380ac.tar.gz`
+- Run `sudo ./AttackSurfaceAnalyzerGui-macos-2.0.14-beta+cd32f380ac/asa.app/Contents/MacOS/asa`
