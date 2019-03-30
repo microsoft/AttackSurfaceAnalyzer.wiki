@@ -1,6 +1,6 @@
 An ASA version string looks like
 
-2.0.14-beta+cd32f380ac
+`2.0.14-beta+cd32f380ac`
 
 The elements of the version string are in order:
 
