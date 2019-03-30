@@ -1,20 +1,20 @@
-An ASA version string looks like
+At the time of this writing, the ASA version string looks like
 
 `2.0.14-beta+cd32f380ac`
 
 The elements of the version string are in order:
 
-## Major Version:
+## Major Version (e.g. `2`)
 The current major version for ASA is 2.
 
-## Minor Version:
+## Minor Version (e.g. `0`)
 Incremented when significant API or backward-incompatible DB Schema changes have been made.
 
-## Patch Version:
-Incremented on every build.
+## Patch Version (e.g. `14`)
+Incremented on with every commit to master.
 
-## Release Flag:
+## Release Flag (e.g. `beta`)
 ASA is currently released as Preview Beta software.
 
-## Commit Stamp:
+## Commit Stamp (e.g. `cd32f380ac`)
 The commit stamp refers to the GitHub commit id of the build.
