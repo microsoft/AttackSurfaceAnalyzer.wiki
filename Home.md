@@ -6,7 +6,7 @@ Attack Surface Analyzer (ASA) is a Microsoft-developed Security tool that analyz
 
 Attack Surface Analyzer 1.0 [classic](https://www.microsoft.com/en-us/download/details.aspx?id=24487) released in 2012 while still available is not supported but has been valuable to software developers and IT security personnel for years in helping detect key system changes that may occur from software installation. 
 
-Attack Surface Analyzer 2.0 is a rewrite from the ground up on Microsoft .NET Core and uses Electron UI for the GUI version and is offered as open source for contribution and customization.  Note: the official or master branch of the code is still managed by Microsoft.  
+Attack Surface Analyzer 2.0 is a rewrite from the ground up on Microsoft .NET Core and Electron and is offered as Open Source for contribution and customization.  Note: the official or master branch of the code is still managed by Microsoft.  
  
 ### Scenarios
 1. Attack Surface Analyzer can help identify potential security risks exposed through changes to services, user accounts, files, network ports, certificate stores, and the system registry.  It also includes some support for “live” monitoring of certain system changes (i.e. file system and registry).
@@ -65,7 +65,9 @@ Note that analyzer has very high CPU and memory demands, and often takes a consi
 
 ### Operating System Support
 
-ASA is tested on Windows 10, Ubuntu and MacOS systems.  Dependencies are primarily .NET Core 2.2 and Electron UI which are both packaged as part of the project build and download.  No other systems are tested at present but .NET Core is supported on the following versions of Windows:
+ASA is tested on Windows 10, Ubuntu and MacOS systems.  Using the GUI and CLI releases does not have any prerequisites.
+
+Our core technologies are .NET Core 2.1 and Electron.  No other systems are tested at present but .NET Core is supported on the following versions of Windows:
 * Windows 7 SP1
 * Windows 8.1
 * Windows 10 Anniversary Update (version 1607) or later versions
@@ -74,19 +76,22 @@ ASA is tested on Windows 10, Ubuntu and MacOS systems.  Dependencies are primari
 * Windows Server 2012 R2 (Full Server or Server Core)
 * Windows Server 2016 or later versions (Full Server, Server Core, or Nano Server)
 
-Additional OS compatibility for .NET Core is located here https://github.com/dotnet/core/blob/master/release-notes/2.2/2.2-supported-os.md.
+Additional OS compatibility for .NET Core is located here https://github.com/dotnet/core/blob/master/release-notes/2.1/2.1-supported-os.md.
 
 Due to limitations in functionality of Server Core available, only the command line option is likely to be fully supported. 
 
 ## Installation
+
+### Binaries
 The application does not come with an installation program but binaries are provided with each master branch update for convenience and can be downloaded for immediate use or you may build the source code and run it.  Pre-built binaries are located under the Release menu.
 
+### Library
 Installing Attack Surface Analyzer via NuGet
 Figure 2: Manage NuGet Packages for your solution
-Enter the package name you want to use, e.g. “Microsoft.Security.AttackSurfaceAnalyzer2” and click “Install”
+Enter the package name “Microsoft.Security.AttackSurfaceAnalyzer2” and click “Install”
 
-Other Installation Information
-ASA does not add or change any environment variables.
+### Other Installation Information
+ASA does not add or change any environment variables. The compacted binary CLI versions are [warp](https://github.com/dgiagio/warp) packaged and will automatically decompress to the app data folder on your platform.  The .zip version of the CLI does not install outside of its directory.
 
 ## For Previous Users of Attack Surface Analyzer
 Note that .cab files generated from versions of Attack Surface Analyzer are not compatible with Attack Surface Analyzer 2.0. You will need to run a new baseline and product scan to perform the analysis. 
