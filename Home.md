@@ -1,7 +1,7 @@
 # Welcome to the Attack Surface Analyzer wiki!
 
 ## Attack Surface Analyzer 2.0 Is Currently In Preview-Release
-The project master is not a final release of the 2.0 major version but is in preview and suitable for testing primary features for detecting issues with the same or suggesting enhancements.  The final release for this initial effort is slated for end of April.
+The project master branch is not a final release of the 2.0 version but is in preview, suitable for testing primary features for detecting issues with the same or suggesting enhancements.  The final release for this initial effort is slated for end of April.
 
 ## Why Attack Surface Analyzer	
 Attack Surface Analyzer (ASA) is a Microsoft-developed Security tool that analyzes the attack surface of a Windows 10, Linux or MacOS system and reports on system changes that may have potential security implications that are introduced by the installation of software or by system misconfiguration.  
