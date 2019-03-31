@@ -91,7 +91,7 @@ Figure 2: Manage NuGet Packages for your solution
 Enter the package name “Microsoft.Security.AttackSurfaceAnalyzer2” and click “Install”
 
 ### Other Installation Information
-ASA does not add or change any environment variables. The compacted binary CLI versions are [warp](https://github.com/dgiagio/warp) packaged and will automatically decompress to the app data folder on your platform.  The .zip version of the CLI does not install outside of its directory.
+ASA does not add or change any environment variables.  If you believe it has done so, check if it is an issue we've already identified.
 
 ## For Previous Users of Attack Surface Analyzer
 Note that .cab files generated from versions of Attack Surface Analyzer are not compatible with Attack Surface Analyzer 2.0. You will need to run a new baseline and product scan to perform the analysis. 
