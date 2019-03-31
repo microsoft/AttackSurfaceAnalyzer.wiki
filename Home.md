@@ -83,7 +83,7 @@ Due to limitations in functionality of Server Core available, only the command l
 ## Installation
 
 ### Binaries
-The application does not come with an installation program but binaries are provided with each master branch update for convenience and can be downloaded for immediate use or you may build the source code and run it.  Pre-built binaries are located under the [releases](https://github.com/Microsoft/AttackSurfaceAnalyzer/releases)menu.
+The application does not come with an installation program but binaries are provided with each master branch update for convenience and can be downloaded for immediate use or you may build the source code and run it.  Pre-built binaries are located under the [releases](https://github.com/Microsoft/AttackSurfaceAnalyzer/releases) menu.
 
 ### Library
 Installing Attack Surface Analyzer via NuGet
