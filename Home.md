@@ -6,7 +6,7 @@ The project master branch is not a final release of the 2.0 version but is in pr
 ## Why Attack Surface Analyzer	
 Attack Surface Analyzer (ASA) is a Microsoft-developed Security tool that analyzes the attack surface of a Windows 10, Linux or MacOS system and reports on system changes that may have potential security implications that are introduced by the installation of software or by system misconfiguration.  
 
-Attack Surface Analyzer 1.0 [classic](https://www.microsoft.com/en-us/download/details.aspx?id=24487) released in 2012 while still available is not supported but has been valuable to software developers and IT security personnel for years in helping detect key system changes that may occur from software installation. 
+Attack Surface Analyzer 1.0 [classic](https://www.microsoft.com/en-us/download/details.aspx?id=24487) from Microsoft was released in 2012 and while still available it is no longer supported.  Attack Surface Analyzer 1,.0 has been valuable to software developers and IT security personnel for years in helping detect key system changes that may occur from software installation. 
 
 Attack Surface Analyzer 2.0 is a rewrite from the ground up on Microsoft .NET Core and Electron and is offered as Open Source for contribution and customization.  Note: the official or master branch of the code is still managed by Microsoft.  
  
@@ -15,9 +15,8 @@ Attack Surface Analyzer 2.0 is a rewrite from the ground up on Microsoft .NET Co
 2. Another key use for the tool is in ensuring your software development process and products are following best practices for least privilege and reducing the attack surface for your customers by providing evidence, to your security and release teams, that your code does only what it claims.  Maintaining customer trust is one reason why it is recommended from the [Microsoft SDL Practices](https://www.microsoft.com/en-us/securityengineering/sdl/practices).
 
 ### Typical users of ASA:
-* Test and Development Engineers to view changes to the aggregate attack surface caused by their product to reduce unintended changes in the final product and ensure accurate communication to customers regarding impact.
-* IT Security Auditors during threat risk reviews can evaluate the risk presented by a particular piece of software installed on the system.
-* IT Security Incident Responders gain a better understanding of the state of a system’s security. 
+* DevOps Engineers - View changes to the system attack surface introduced when your software is installed.
+* IT Security Auditors - Evaluate risk presented when third-party software is installed.
 
 # How to Run Attack Surface Analyzer
 
