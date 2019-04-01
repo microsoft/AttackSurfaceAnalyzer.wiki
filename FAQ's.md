@@ -15,3 +15,7 @@ This example uses the `AttackSurfaceAnalyzerGui-macos-2.0.14-beta+cd32f380ac.tar
 - Open terminal in the directory you downloaded `AttackSurfaceAnalyzerGui-macos-2.0.14-beta+cd32f380ac.tar.gz`
 - Run `tar xzvf AttackSurfaceAnalyzerGui-macos-2.0.14-beta+cd32f380ac.tar.gz`
 - Run `sudo ./AttackSurfaceAnalyzerGui-macos-2.0.14-beta+cd32f380ac/asa.app/Contents/MacOS/asa`
+
+## What do I need to run Attack Surface Analyzer on Windows 7?
+
+Make sure you have KB2999226 and KB2533623 installed. Or you'll see `The library hostfxr.dll was found, but loading it from C:\<path_to_app>\hostfxr.dll failed`
