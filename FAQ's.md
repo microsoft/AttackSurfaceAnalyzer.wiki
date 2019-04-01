@@ -6,6 +6,10 @@
 * Use of the file system or registry (on Windows systems) will add significant time to the collection and analysis.
 * The older classic version of the tool produced .cab files which are not compatible with this rewritten version which stores results in a local SQLite db file.
 
+## Can I still access the Attack Surface Analyzer 1.0 (classic) version of the tool?
+
+Yes.  It is still available for download but not supported.  Access it here at https://www.microsoft.com/en-us/download/details.aspx?id=24487
+
 ## How do I run Attack Surface Analyzer GUI as root on Mac OS?
 
 Unfortunately running as administrator on OS X is currently a little complicated, but we are investigating on improving it. [#12](https://github.com/Microsoft/AttackSurfaceAnalyzer/issues/12)
