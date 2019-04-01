@@ -18,4 +18,4 @@ This example uses the `AttackSurfaceAnalyzerGui-macos-2.0.14-beta+cd32f380ac.tar
 
 ## What do I need to run Attack Surface Analyzer on Windows 7?
 
-Make sure you have KB2999226 and KB2533623 installed. Or you'll see `The library hostfxr.dll was found, but loading it from C:\<path_to_app>\hostfxr.dll failed`
+Only the CLI version will run on Windows 7 at this time.  Make sure you have KB2999226 and KB2533623 installed. Or you'll see `The library hostfxr.dll was found, but loading it from C:\<path_to_app>\hostfxr.dll failed`
