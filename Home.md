@@ -66,7 +66,7 @@ Note that analyzer has very high CPU and memory demands, and often takes a consi
 
 ### Operating System Support
 
-ASA is tested on Windows 10, Ubuntu and MacOS systems.  Using the GUI and CLI releases does not have any prerequisites.
+ASA is tested on Windows 7 (CLI version only), Windows 10, Ubuntu and MacOS systems.  Using the GUI and CLI releases does not have any prerequisites.
 
 Our core technologies are .NET Core 2.1 and Electron.  No other systems are tested at present but .NET Core is supported on the following versions of Windows:
 * Windows 7 SP1
