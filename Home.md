@@ -37,7 +37,7 @@ The assumption is that both data collection and data analysis will be run on the
 elements are collected in the baseline and subsequent scans.
 
 ## Running ASA from the GUI
-To run ASA, navigate to the Attack Surface Analyzer program from where it was downloaded and placed. Right-click AttackSurfaceAnalyzerGUI e.g. for Windows, and select Run as administrator from the context menu that appears. For Linux and MacOS, ensure the user account is an administrator and the files are located in an appropriate administrator folder to run it as needed.
+To run ASA, navigate to the Attack Surface Analyzer program folder where it was downloaded and right-click asa.exe (Windows), and select Run as administrator from the context menu that appears. For Linux and MacOS, ensure the user account is an administrator and the files are located in an appropriate administrator folder to run it as needed.
 
 ### Collecting Data
 * Select Scan located from the top menu or Start Scan from the home page. **Note**: Scanning should never be run on live production servers since it can severely degrade the performance of the system.
