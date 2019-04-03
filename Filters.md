@@ -1,7 +1,6 @@
 Filters are specified in the `filters.json` file, or equivalent provided file.
 Note that you must have the full path.
 
-[Platform][ActionType][ObjectType][PropertyOfObject][FilterType]
 
 Here's some examples of things you can specify in your filters.
 
