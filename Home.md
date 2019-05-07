@@ -1,14 +1,14 @@
 # Welcome to the Attack Surface Analyzer wiki!
 
-## Attack Surface Analyzer 2.0 Is Currently In Preview-Release
-The project master branch is not a final release of the 2.0 version which is still a preview release, suitable for testing primary features for detecting issues with the same or suggesting enhancements.  The final release for this initial effort is slated for end of April.
+## Attack Surface Analyzer 2.0 Is Now Available 
+The project master branch is now moved up to 2.1 for ongoing improvements.  The 2.0 Official Release is the first release of this version of the tool which is a major update of the classic 1.0 version.
 
 ## Why Attack Surface Analyzer	
 Attack Surface Analyzer (ASA) is a Microsoft-developed Security tool that analyzes the attack surface of a Windows 10, Linux or MacOS system and reports on system changes that may have potential security implications that are introduced by the installation of software or by system misconfiguration.  
 
 Attack Surface Analyzer 1.0 [classic](https://www.microsoft.com/en-us/download/details.aspx?id=24487) from Microsoft was released in 2012 and while still available it is no longer supported.  Attack Surface Analyzer 1,.0 has been valuable to software developers and IT security personnel for years in helping detect key system changes that may occur from software installation. 
 
-Attack Surface Analyzer 2.0 is a rewrite from the ground up on Microsoft .NET Core and Electron and is offered as Open Source for contribution and customization.  Note: the official or master branch of the code is still managed by Microsoft.  
+Attack Surface Analyzer 2.0 is a rewrite from the ground up on Microsoft .NET Core and Electron and is deployed as Open Source for contribution and customization.  Note: the official or master branch of the code is still managed by Microsoft.  
  
 ### Scenarios
 1. Attack Surface Analyzer can help identify potential security risks exposed through changes to services, user accounts, files, network ports, certificate stores, and the system registry.  It also includes some support for “live” monitoring of certain system changes (i.e. file system and registry).
