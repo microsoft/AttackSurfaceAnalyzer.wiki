@@ -40,7 +40,7 @@ elements are collected in the baseline and subsequent scans.
 ### Full GUI (Electron)
 The Full GUI is a standalone Electron application powered by an ASP.NET backend which performs the heavy lifting. The Full GUI is currently available on Windows 10 and Linux.
 #### Windows
-Navigate to the Attack Surface Analyzer program folder where it was downloaded and right-click ```asa.exe```, and select Run as administrator from the context menu that appears.
+Navigate to the Attack Surface Analyzer program folder where it was downloaded and right-click ```Attack Surface Analyzer.exe```, and select Run as administrator from the context menu that appears.
 #### Linux 
 ```sudo asa```
 
