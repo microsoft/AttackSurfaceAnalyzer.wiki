@@ -11,7 +11,7 @@ Note the format:
 [Windows] [Scan]      [Registry]  [Key]     [Exclude] 
 ```
 ```
-"Windows": {
+"WINDOWS": {
     "Scan": {
       "Registry": {
         "Key": {
@@ -34,7 +34,7 @@ Excluding a hive:
 ```
 ### Exclude some files
 ```
- "Linux": {
+ "LINUX": {
     "Scan": {
       "File": {
         "Path": {
