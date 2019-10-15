@@ -10,16 +10,9 @@
 
 Yes.  It is still available for download but not supported.  Access it here at https://www.microsoft.com/en-us/download/details.aspx?id=24487
 
-## How do I run Attack Surface Analyzer GUI as root on Mac OS?
-
-Unfortunately running as administrator on OS X is currently a little complicated, but we are investigating on improving it. [#12](https://github.com/Microsoft/AttackSurfaceAnalyzer/issues/12)
-
-This example uses the `AttackSurfaceAnalyzerGui-macos-2.0.14-beta+cd32f380ac.tar.gz` release.
-
-- Open terminal in the directory you downloaded `AttackSurfaceAnalyzerGui-macos-2.0.14-beta+cd32f380ac.tar.gz`
-- Run `tar xzvf AttackSurfaceAnalyzerGui-macos-2.0.14-beta+cd32f380ac.tar.gz`
-- Run `sudo ./AttackSurfaceAnalyzerGui-macos-2.0.14-beta+cd32f380ac/asa.app/Contents/MacOS/asa`
+## Attack Surface Analyzer isn't notarized for MacOS Catalina
+We are working on updating our build pipeline.  In the meantime you can build Attack Surface Analyzer from source, or [disable Gatekeeper](https://www.imore.com/how-open-apps-anywhere-macos-catalina-and-mojave).
 
 ## What do I need to run Attack Surface Analyzer on Windows 7?
 
-Only the CLI version will run on Windows 7 at this time.  Make sure you have KB2999226 and KB2533623 installed. Or you'll see `The library hostfxr.dll was found, but loading it from C:\<path_to_app>\hostfxr.dll failed`
+Make sure you have KB2999226 and KB2533623 installed. Or you'll see `The library hostfxr.dll was found, but loading it from C:\<path_to_app>\hostfxr.dll failed`
