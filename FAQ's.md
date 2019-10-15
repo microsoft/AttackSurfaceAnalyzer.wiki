@@ -1,16 +1,14 @@
 # Quick Hits
 * Attack Surface Analyzer requires administrator privileges to accurately gather system data.
-* Due to limitations in functionality of Server Core available, only the command line option is likely to be fully supported.
-* The tool has very high CPU and memory demands, and often takes a considerable amount of time to complete. 
+* The tool has high CPU and memory demands, and may take a considerable amount of time to complete depending on the collectors run and scope of data available on the system. 
 * Analyses should never be run on live production servers since it can severely degrade the performance of the system. 
-* Use of the file system or registry (on Windows systems) will add significant time to the collection and analysis.
 * The older classic version of the tool produced .cab files which are not compatible with this rewritten version which stores results in a local SQLite db file.
 
 ## Can I still access the Attack Surface Analyzer 1.0 (classic) version of the tool?
 
 Yes.  It is still available for download but not supported.  Access it here at https://www.microsoft.com/en-us/download/details.aspx?id=24487
 
-## Attack Surface Analyzer isn't notarized for MacOS Catalina
+## Why isn't Attack Surface Analyzer notarized for macOS?
 We are working on updating our build pipeline.  In the meantime you can build Attack Surface Analyzer from source, or [disable Gatekeeper](https://www.imore.com/how-open-apps-anywhere-macos-catalina-and-mojave).
 
 ## What do I need to run Attack Surface Analyzer on Windows 7?
