@@ -8,6 +8,9 @@
 
 Yes.  It is still available for download but not supported.  Access it here at https://www.microsoft.com/en-us/download/details.aspx?id=24487
 
+## Windows Defender is consuming a lot of CPU when running ASA
+You can add an exclusion in Windows Defender.  First open the "Windows Security" application, Navigate to "Virus & Threat Protection", "Manage Settings", "Add or remove exclusions", and then add an exclusion for "asa.exe".
+
 ## Why isn't Attack Surface Analyzer notarized for macOS?
 We are working on updating our build pipeline.  In the meantime you can build Attack Surface Analyzer from source, or [disable Gatekeeper](https://www.imore.com/how-open-apps-anywhere-macos-catalina-and-mojave).
 
