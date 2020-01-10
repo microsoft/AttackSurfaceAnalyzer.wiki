@@ -39,8 +39,8 @@ elements are collected in the baseline and subsequent scans.
 ## Running ASA from the GUI
 
 #### Startup
-- Windows, open an Administrator Command Prompt and run ```AsaLaunchGui.bat```.
-- Mac OS/Linux, use sudo - ```sudo AsaLaunchGui.sh```.
+- Windows, open an Administrator Command Prompt and run ```Asa.exe gui```.
+- Mac OS/Linux, use sudo - ```sudo AsaLaunchGui.sh``` or launch Asa directly with ```sudo Asa gui```.
 
 #### Operating
 - Once you have started Attack Surface Analyzer it should automatically launch a browser window in your system default browser to `http://localhost:5000` with the application.
@@ -61,7 +61,7 @@ elements are collected in the baseline and subsequent scans.
 
 To run the program, open a shell as an administrator on Windows or for Linux and MacOS, use a sudoer user account or ensure and the files are located in an appropriate administrator folder respectively.
 
-The CLI version of the tool comes with built-in help using a help parameter i.e. run `asa` with no arguments which lists all top level argument options or "asa help" <command> <enter> where <command> is one of the value listed when arguments are supplied e.g. "AttackSurfaceAnalzerCLI help collect".  
+The CLI version of the tool comes with built-in help using a help parameter i.e. run `asa` with no arguments which lists all top level argument options or "asa help" <command> <enter> where <command> is one of the value listed when arguments are supplied e.g. "asa help collect".  
 
 Follow the same general baseline and product snapshot procedures for the GUI application.
 
