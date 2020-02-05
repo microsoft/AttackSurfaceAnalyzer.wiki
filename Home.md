@@ -39,7 +39,7 @@ elements are collected in the baseline and subsequent scans.
 ## Running ASA from the GUI
 
 #### Startup
-- Windows, open an Administrator Command Prompt and run ```Asa.exe gui```.
+- Windows, open an Administrator Command Prompt or Powershell and run ```Asa.exe gui```.
 - Mac OS/Linux, use sudo - ```sudo AsaLaunchGui.sh``` or launch Asa directly with ```sudo Asa gui```.
 
 #### Operating
