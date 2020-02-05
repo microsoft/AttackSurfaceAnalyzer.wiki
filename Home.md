@@ -74,7 +74,7 @@ Note that analyzer has high CPU and disk I/O demands, and may take a considerabl
 
 ASA is tested on Windows 10, Linux and MacOS systems.  No installed pre-requisites or redistributables are required, beyond those of .NET Core.
 
-Our core technologies are .NET Core 3.0.  No other systems are tested at present but .NET Core is supported on the following versions of Windows:
+Our core technologies are .NET Core 3.1.  No other systems are tested at present but .NET Core is supported on the following versions of Windows:
 * Windows 7 SP1
 * Windows 8.1
 * Windows 10 Anniversary Update (version 1607) or later versions
@@ -83,17 +83,12 @@ Our core technologies are .NET Core 3.0.  No other systems are tested at present
 * Windows Server 2012 R2 (Full Server or Server Core)
 * Windows Server 2016 or later versions (Full Server, Server Core, or Nano Server)
 
-Additional OS compatibility for .NET Core is located here https://github.com/dotnet/core/blob/master/release-notes/3.0/3.0-supported-os.md.
+Additional OS compatibility for .NET Core is located here https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md.
 
 ## Installation
 
 ### Binaries
-The application does not come with an installation program but binaries are provided with each mast and release branch update for convenience and can be downloaded for immediate use or you may build the source code and run it.  Pre-built binaries are located under [releases](https://github.com/Microsoft/AttackSurfaceAnalyzer/releases).
-
-### Library
-Installing Attack Surface Analyzer via NuGet
-Figure 2: Manage NuGet Packages for your solution
-Enter the package name “Microsoft.Security.AttackSurfaceAnalyzer2” and click “Install”
+The application does not come with an installation program but binaries are provided with each release branch update for convenience and can be downloaded for immediate use or you may build the source code and run it.  Pre-built binaries are located under [releases](https://github.com/Microsoft/AttackSurfaceAnalyzer/releases).
 
 ### Other Installation Information
 ASA does not add or change any environment variables.  If you believe it has done so, check if it is an issue we've already identified.
