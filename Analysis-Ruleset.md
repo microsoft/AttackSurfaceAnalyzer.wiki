@@ -1,0 +1,158 @@
+# Analysis Rules
+
+Attack Surface Analyzer allows the user to specify a set of Rules which contain triggers to flag results found by Attack Surface Analyzer.  This page documents the format for specifying those rules.
+
+##  Default Rules
+
+Attack Surface Analyzer comes with a default set of rules you can view [here](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/master/analyses.json).
+
+# Specifying Rules
+
+Rules are defined in a JSON file provided by the user or embedded in the build.  The Rules file is Deserialized into a [RuleFile](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.RuleFile.html) Object and processed by the Analysis engine against each object with a matching [Result Type](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.RESULT_TYPE.html).
+
+This is a simple `analyses.json` file with a single rule.
+
+```
+{
+  "Rules": [
+    {
+      "Name": "Privileged ports",
+      "Description": "Flag when privileged ports are opened.",
+      "Flag": "WARNING",
+      "ResultType": "PORT",
+      "Clauses": [
+        {
+          "Field": "port",
+          "Operation": "LT",
+          "Data": [
+            "1024"
+          ]
+        }
+      ]
+    }
+  ],
+ "DefaultLevels": {
+      "PORT": "INFORMATION",
+      "FILE": "DEBUG",
+      "SERVICE": "INFORMATION",
+      "CERTIFICATE": "INFORMATION",
+      "USER": "INFORMATION",
+      "REGISTRY": "DEBUG",
+      "FIREWALL": "INFORMATION",
+      "COM": "INFORMATION",
+      "LOG": "DEBUG"
+  }
+}
+```
+
+## Rules
+
+The Rules section is a List of [Rules](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.Rule.html). If no Rules are present, only the DefaultLevels (if present) will be applied.
+
+## DefaultLevels
+
+The DefaultLevels, if present, override the hardcoded default information level of `INFORMATION`.
+
+# Rule Basics
+
+A `Rule` contains 
+* a `Flag`
+* a `Name`
+* a `ResultType` ([RESULT_TYPE](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.RESULT_TYPE.html))
+* an optional `Description`
+* an optional list of 0 or more `Clauses` ([Clause](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.Clause.html))
+* an optional boolean `Expression`
+* an optional list of `Platforms` to restrict the rule to ([PLATFORM](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.PLATFORM.html))
+* an optional list of `ChangeTypes` to restrict the rule to ([CHANGE_TYPE](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.CHANGE_TYPE.html))
+
+A `Rule` matches a collected Object when the Object is of the specified `ResultType`, AND (the rule has no `Clauses` OR (the rule has no `Expression` AND all its `Clauses` are true) OR the evaluation of the `Expression` is true).
+
+## Flags
+
+The Flag levels are defined in [ANALYSIS_RESULT_TYPE](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.ANALYSIS_RESULT_TYPE.html).  Results will be flagged with the most severe flag of any of the rules applied to them.
+
+Flag levels in increasing order of severity are:
+```
+NONE
+VERBOSE
+DEBUG 	
+INFORMATION
+WARNING
+ERROR 	
+FATAL
+```
+## Clause Basics
+
+A `Clause` contains:
+* An `Operation` ([BOOL_OPERATOR](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.BOOL_OPERATOR.html))
+* A `Field` that the Clause applies to.  Any Public Property or Sub-property of Any Object which inherits from [CollectObject](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.CollectObject.html).
+* An optional `Label` (required if using an `Expression` in the associated `Rule`)
+* An optional List, `Data` as appropriate depending on the `Operation`
+* An optional Dictionary, `DictData` as appropriate depending on the `Operation`
+
+## Expressions
+
+The `Expression` in a rule is a user specified boolean expression across the defined `Clauses` in the `Rule`.
+
+These are some examples of Valid Expressions:
+```
+FOO
+FOO AND BAR
+FOO OR BAR NAND BAZ (BAT XOR BAN)
+```
+
+# Rule Examples
+The following examples are JSON snippets from the [default](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/master/analyses.json) ruleset.
+
+## Simple Rule
+This is an example of a simple rule which flags open ports above 1024.
+
+```
+{
+      "Name": "Privileged ports",
+      "Description": "Flag when privileged ports are opened.",
+      "Flag": "WARNING",
+      "ResultType": "PORT",
+      "Clauses": [
+        {
+          "Field": "port",
+          "Operation": "LT",
+          "Data": [
+            "1024"
+          ]
+        }
+      ]
+}
+```
+## Rule With Expression
+This is an example of a more complicated rule which uses an `OR` based `Expression` in order to match the hosts file on Windows, Linux and Mac systems with one rule.
+```
+{
+      "Name": "Modified Hosts File",
+      "Description": "Flag when the hosts file is modified.",
+      "Flag": "WARNING",
+      "ChangeTypes": [
+        "MODIFIED"
+      ],
+      "ResultType": "FILE",
+      "Expression": "WINDOWS OR NIX",
+      "Clauses": [
+        {
+          "Label": "WINDOWS",
+          "Field": "Path",
+          "Operation": "REGEX",
+          "Data": [
+            "[A-Z]:\\\\Windows\\\\System32\\\\drivers\\\\etc\\\\hosts"
+          ]
+        },
+        {
+          "Label": "NIX",
+          "Field": "Path",
+          "Operation": "EQ",
+          "Data": [
+            "/etc/hosts"
+          ]
+        }
+      ]
+    }
+```
