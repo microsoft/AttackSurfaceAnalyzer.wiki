@@ -86,20 +86,32 @@ FATAL
 A `Clause` contains:
 * An `Operation` ([BOOL_OPERATOR](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.BOOL_OPERATOR.html))
 * A `Field` that the Clause applies to.  Any Public Property or Sub-property of Any Object which inherits from [CollectObject](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.CollectObject.html).
-* An optional `Label` (required if using an `Expression` in the associated `Rule`)
+* An optional `Label` (required if using an `Expression` in the associated `Rule`). The Label may contain any characters other than Spaces and Parenthesis.
 * An optional List, `Data` as appropriate depending on the `Operation`
 * An optional Dictionary, `DictData` as appropriate depending on the `Operation`
 
 ## Expressions
 
-The `Expression` in a rule is a user specified boolean expression across the defined `Clauses` in the `Rule`.
+The `Expression` in a rule is a user specified boolean expression across the defined `Clauses`' Labels in the `Rule`.
 
 These are some examples of Valid Expressions:
 ```
 FOO
 FOO AND BAR
-FOO OR BAR NAND BAZ (BAT XOR BAN)
+FOO OR BAR NAND BAZ (BAT123 XOR $B@A%N)
 ```
+
+Expressions can be created using any of the standard boolean operators in addition to parenthesis.
+```
+OR
+AND
+NOR
+NAND
+XOR
+NOT
+```
+# Verifying Your Rules
+To verify your rules run `asa verify-rules --AnalysisFile path/to/file.json`.  You should receive a list of any found issues in your rule definitions.
 
 # Rule Examples
 The following examples are JSON snippets from the [default](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/master/analyses.json) ruleset.
