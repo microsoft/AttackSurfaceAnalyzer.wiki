@@ -56,9 +56,9 @@ The DefaultLevels, if present, override the hardcoded default information level 
 # Rule Basics
 
 A `Rule` contains 
-* a `Flag`
+* a `Flag` ([ANALYSIS_RESULT_TYPE](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.ANALYSIS_RESULT_TYPE.html))
 * a `Name`
-* a `ResultType` ([RESULT_TYPE](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.RESULT_TYPE.html))
+* a `ResultType` ([RESULT_TYPE](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.RESULT_TYPE.html) specifying a [CollectObject](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.CollectObject.html) type the Rule should apply to)
 * an optional `Description`
 * an optional list of 0 or more `Clauses` ([Clause](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.Clause.html))
 * an optional boolean `Expression`
