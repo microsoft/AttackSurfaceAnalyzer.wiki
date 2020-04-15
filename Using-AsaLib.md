@@ -24,13 +24,13 @@ Disable telemetry (optional)
 AsaTelemetry.Setup(test: true);
 ```
 ## Collecting
-Without writing to the database
+You can perform collection and get the results in memory.
 ```
 var fsc = new CertificateCollector();
 fsc.Execute();
 ConcurrentQueue<CollectObject> results = fsc.Results;
 ```
-With writing to the database.  Note that Write is a non-blocking operation.  When writing is complete HasElements will be false.
+You can also choose to write the results to the database.
 ```
 fsc.Results.AsParallel().ForAll(x => DatabaseManager.Write(x, FirstRunId));
 while (DatabaseManager.HasElements)
