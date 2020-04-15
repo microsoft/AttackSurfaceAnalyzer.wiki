@@ -4,11 +4,11 @@
 The project master branch is now moved up to 2.3 for ongoing improvements.
 
 ## Why Attack Surface Analyzer	
-Attack Surface Analyzer (ASA) is a Microsoft-developed Security tool that analyzes the attack surface of a Windows 10, Linux or MacOS system and reports on system changes that may have potential security implications that are introduced by the installation of software or by system misconfiguration.  
+Attack Surface Analyzer (ASA) is a Microsoft-developed Security tool that analyzes the attack surface of a Windows, Linux or MacOS system and reports on system changes that may have potential security implications that are introduced by the installation of software or by system misconfiguration.  
 
-Attack Surface Analyzer 1.0 [classic](https://www.microsoft.com/en-us/download/details.aspx?id=24487) from Microsoft was released in 2012 and while still available it is no longer supported.  Attack Surface Analyzer 1,.0 has been valuable to software developers and IT security personnel for years in helping detect key system changes that may occur from software installation. 
+Attack Surface Analyzer 1.0 [classic](https://www.microsoft.com/en-us/download/details.aspx?id=24487) from Microsoft was released in 2012 and while still available it is no longer supported.  Attack Surface Analyzer 1.0 has been valuable to software developers and IT security personnel for years in helping detect key system changes that may occur from software installation. 
 
-Attack Surface Analyzer 2 is a rewrite from the ground up on Microsoft .NET Core and is an Open Source project managed by Microsoft.
+Attack Surface Analyzer 2 is a rewrite from the ground up on .NET Core and is an Open Source project managed by Microsoft.
  
 ### Scenarios
 1. Attack Surface Analyzer can help identify potential security risks exposed through changes to services, user accounts, files, network ports, certificate stores, and the system registry.  It also includes some support for “live” monitoring of certain system changes (i.e. file system and registry).
@@ -21,7 +21,7 @@ Attack Surface Analyzer 2 is a rewrite from the ground up on Microsoft .NET Core
 # How to Run Attack Surface Analyzer
 
 ## Overview
-Attack Surface Analyzer 2 comes with both a command line (CLI) or an browser based (GUI) option making it easy to use as part of a testing or release script or for standalone use. When using it, you create “snapshots” before and after you install the target software under consideration for analysis.  A clean initial system with minimal additional software is ideal, but not required.  Snapshots are stored in a local SQLite database and used to generate reports of system changes. 
+Attack Surface Analyzer 2 comes with both a command line (CLI) or an browser based (GUI) option, making it easy to use as part of a testing or release script or for stand alone use. When using it, you create “snapshots” before and after you install the target software under consideration for analysis.  A clean initial system with minimal additional software is ideal, but not required.  Snapshots are stored in a local SQLite database and used to generate reports of system changes. 
 
 You can also scan for changes after the software is used or while it is running to potentially capture additional changes made to the system.
 
@@ -46,7 +46,7 @@ elements are collected in the baseline and subsequent scans.
 - Once you have started Attack Surface Analyzer it should automatically launch a browser window in your system default browser to `http://localhost:5000` with the application.
 
 ### Collecting Data
-* Select Scan located from the top menu or Start Scan from the home page. **Note**: Scanning should never be run on live production servers since it can severely degrade the performance of the system.
+* Select 'Scan' located from the top menu or 'Start Scan' from the home page. **Note**: Scanning should never be run on live production servers since it can severely degrade the performance of the system.
 * There are two options for collection of data: Static or Live.  Static is selected by default and will collect indicated information for analysis.
 * For a Live snapshot enter the directory you want monitored and click Scan. 
 * ASA will take a snapshot of your system state and store this information in a local SQLite file. This initial scan is called the baseline scan. Be sure to name note the datetime for future reference. You will see the Scan page update indicating collection status. 
