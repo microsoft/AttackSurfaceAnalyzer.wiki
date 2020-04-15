@@ -39,27 +39,25 @@ elements are collected in the baseline and subsequent scans.
 ## Running ASA from the GUI
 
 #### Startup
-- Windows, open an Administrator Command Prompt or Powershell and run ```Asa.exe gui```.
-- Mac OS/Linux, use ```sudo Asa gui```.
+- Windows: open an Administrator Command Prompt or Powershell and run ```Asa.exe gui```.
+- Mac OS/Linux: use ```sudo Asa gui```.
 
 #### Operating
 - Once you have started Attack Surface Analyzer it should automatically launch a browser window in your system default browser to `http://localhost:5000` with the application.
 
 ### Collecting Data
 * Select 'Scan' located from the top menu or 'Start Scan' from the home page. **Note**: Scanning should never be run on live production servers since it can severely degrade the performance of the system.
-* There are two options for collection of data: Static or Live.  Static is selected by default and will collect indicated information for analysis.
-* For a Live snapshot enter the directory you want monitored and click Scan. 
-* ASA will take a snapshot of your system state and store this information in a local SQLite file. This initial scan is called the baseline scan. Be sure to name note the datetime for future reference. You will see the Scan page update indicating collection status. 
-* Install your product or applications necessary to configure the machine enabling as many options as possible. Be sure to include options that you perceive may increase the attack surface of the machine. The baseline and product scans are now available to be analyzed for results. 
+* There are two options for collection of data: 'Static' or 'Live'.  Static is selected by default and will collect indicated information for analysis.
+* For a Live snapshot enter the directory you want monitored and click 'Scan'. 
+* ASA will take a snapshot of your system state and store this information in a local SQLite file. This initial scan is called the baseline scan. Be sure to name note the date/time for future reference. You will see the Scan page update indicating collection status. 
+* Install your product or applications necessary to configure the machine, enabling as many options as possible. Be sure to include options that you perceive may increase the attack surface of the machine. The baseline and product scans are now available to be analyzed for results. 
 
 ### Analyzing Results
-* Select the Results menu from the top, then select the baseline and product scan to analyze and compare against.  Collection elements that have results will be indicated.  Use the collection filter to select what to view from the analysis.  Use the More button to see additional results on the right.
+* Select the 'Results' menu from the top, then select the baseline and product scan to analyze and compare against.  Collection elements that have results will be indicated.  Use the collection filter to select what to view from the analysis.  Use the 'More' button to see additional results on the right.
 * Review the identified changes to determine impact, severity and policy for the same.
 * You can either analyze the results on the computer where you generated your scan, export the results to a JSON file or copy the SQLite file to another computer for analysis. 
 
 ## Running ASA from the Command Line
-
-To run the program, open a shell as an administrator on Windows or for Linux and MacOS, use a sudoer user account or ensure and the files are located in an appropriate administrator folder respectively.
 
 The CLI version of the tool comes with built-in help using a help parameter i.e. run `asa` with no arguments which lists all top level argument options or "asa help" <command> <enter> where <command> is one of the value listed when arguments are supplied e.g. "asa help collect".  
 
