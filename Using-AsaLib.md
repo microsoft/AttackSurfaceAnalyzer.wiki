@@ -26,13 +26,13 @@ AsaTelemetry.Setup(test: true);
 ## Collecting
 You can perform collection and get the results in memory.
 ```
-var fsc = new CertificateCollector();
-fsc.Execute();
-ConcurrentQueue<CollectObject> results = fsc.Results;
+var cc = new CertificateCollector();
+cc.Execute();
+ConcurrentQueue<CollectObject> results = cc.Results;
 ```
 You can also choose to write the results to the database.
 ```
-fsc.Results.AsParallel().ForAll(x => DatabaseManager.Write(x, FirstRunId));
+cc.Results.AsParallel().ForAll(x => DatabaseManager.Write(x, FirstRunId));
 while (DatabaseManager.HasElements)
 {
     Thread.Sleep(1);
