@@ -1,4 +1,4 @@
-At the time of this writing, the ASA version string looks like
+The ASA version string looks like
 
 `2.0.14-beta+cd32f380ac`
 
@@ -14,7 +14,7 @@ Incremented when significant API or backward-incompatible DB Schema changes have
 Incremented on with every commit to master.
 
 ## Release Flag (e.g. `beta`)
-ASA is currently released as Preview Beta software.
+ASA may have more than one version available at once, for example a Beta in preview and a general release version.
 
 ## Commit Stamp (e.g. `cd32f380ac`)
 The commit stamp refers to the GitHub commit id of the build.
