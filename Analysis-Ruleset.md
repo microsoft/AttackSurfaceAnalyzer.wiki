@@ -84,7 +84,7 @@ FATAL
 ## Clause Basics
 
 A `Clause` contains:
-* An `Operation` ([BOOL_OPERATOR](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.BOOL_OPERATOR.html))
+* An `Operation` ([OPERATION](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.OPERATION.html))
 * A `Field` that the Clause applies to.  Any Public Property or Sub-property of Any Object which inherits from [CollectObject](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.CollectObject.html).
 * An optional `Label` (required if using an `Expression` in the associated `Rule`). The Label may contain any characters other than spaces and parenthesis.
 * An optional List, `Data` as appropriate depending on the `Operation`.
@@ -101,7 +101,7 @@ FOO AND BAR
 FOO OR BAR NAND BAZ (BAT123 XOR $B@A%N)
 ```
 
-Expressions can be created using any of the standard boolean operators in addition to parenthesis.
+Expressions can be created using any of the standard [boolean operators](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.BOOL_OPERATOR.html) in addition to parenthesis.
 ```
 OR
 AND
