@@ -86,9 +86,9 @@ FATAL
 A `Clause` contains:
 * An `Operation` ([BOOL_OPERATOR](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.BOOL_OPERATOR.html))
 * A `Field` that the Clause applies to.  Any Public Property or Sub-property of Any Object which inherits from [CollectObject](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.CollectObject.html).
-* An optional `Label` (required if using an `Expression` in the associated `Rule`). The Label may contain any characters other than Spaces and Parenthesis.
-* An optional List, `Data` as appropriate depending on the `Operation`
-* An optional Dictionary, `DictData` as appropriate depending on the `Operation`
+* An optional `Label` (required if using an `Expression` in the associated `Rule`). The Label may contain any characters other than spaces and parenthesis.
+* An optional List, `Data` as appropriate depending on the `Operation`.
+* An optional Dictionary, `DictData` as appropriate depending on the `Operation`.
 
 ## Expressions
 
