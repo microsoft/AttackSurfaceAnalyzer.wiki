@@ -6,6 +6,10 @@ Attack Surface Analyzer allows the user to specify a set of Rules which contain 
 
 Attack Surface Analyzer comes with a default set of rules you can view [here](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/master/analyses.json).
 
+## Contributions
+
+If you have an interesting rule you think would make a good fit for the default ruleset please open an [issue](https://github.com/microsoft/AttackSurfaceAnalyzer/issues/new/choose) with your contribution.
+
 # Specifying Rules
 
 Rules are defined in a JSON file provided by the user or embedded in the build.  The Rules file is Deserialized into a [RuleFile](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.RuleFile.html) Object and processed by the Analysis engine against each object with a matching [Result Type](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.RESULT_TYPE.html).
