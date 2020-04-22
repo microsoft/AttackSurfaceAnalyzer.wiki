@@ -39,7 +39,7 @@ while (DatabaseManager.HasElements)
 }
 ```
 ## Comparing
-Comparison is performed directly from the database.
+From the database
 ```
 BaseCompare bc = new BaseCompare();
 if (!bc.TryCompare(FirstRunId, SecondRunId))
@@ -51,10 +51,23 @@ else
     ConcurrentDictionary<(RESULT_TYPE, CHANGE_TYPE), ConcurrentQueue<CompareResult>> results = bc.Results;
 }
 ```
+From memory
+```
+IEnumerable<(CollectObject,string)> DifferentItems = ...
+IEnumerable<(CollectObject,CollectObject)> ModifiedItems = ...
+
+BaseCompare bc = new BaseCompare();
+bc.Compare(DifferentItems,ModifiedItems,FirstRunId,SecondRunId)
+
+ConcurrentDictionary<(RESULT_TYPE, CHANGE_TYPE), ConcurrentQueue<CompareResult>> results = bc.Results;
+```
 
 ## Analyzing
 Analysis is performed on `CompareResult` objects.
 ```
+BaseCompare bc = new BaseCompare();
+bc.Compare(DifferentItems,ModifiedItems,FirstRunId,SecondRunId);
+
 Analyzer analyzer = new Analyzer(PLATFORM.WINDOWS, pathToAnalysisFile);
 
 if (analyzer.VerifyRules().Any()){
