@@ -12,7 +12,7 @@ Yes.  It is still available for download but not supported.  Access it here at h
 You can add an exclusion in Windows Defender.  First open the "Windows Security" application, Navigate to "Virus & Threat Protection", "Manage Settings", "Add or remove exclusions", and then add an exclusion for "asa.exe".
 
 ## Why isn't Attack Surface Analyzer notarized for macOS?
-We are working on updating our build pipeline.  In the meantime you can build Attack Surface Analyzer from source, or [disable Gatekeeper](https://www.imore.com/how-open-apps-anywhere-macos-catalina-and-mojave).
+This is a current limitation of our build pipeline.  In the meantime you can build Attack Surface Analyzer from source, [disable Gatekeeper](https://www.imore.com/how-open-apps-anywhere-macos-catalina-and-mojave), or install the .NET Core runtime and run `dotnet tool install -g Microsoft.CST.AttackSurfaceAnalyzer.CLI` to add `asa` to your path.
 
 ## What do I need to run Attack Surface Analyzer on Windows 7?
 
