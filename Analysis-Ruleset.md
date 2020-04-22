@@ -121,7 +121,7 @@ To verify your rules run `asa verify-rules --AnalysisFile path/to/file.json`.  Y
 The following examples are JSON snippets from the [default](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/master/analyses.json) ruleset.
 
 ## Simple Rule
-This is an example of a simple rule which flags open ports above 1024.
+This is an example of a simple rule which flags open ports below 1024.
 
 ```
 {
