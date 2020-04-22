@@ -10,7 +10,7 @@ API Documentation is available at [https://microsoft.github.io/AttackSurfaceAnal
 
 # Using AsaLib
 
-Setting up for using the database
+Setting up for using the database (optional)
 ```
 DatabaseManager.Setup(dbPath);
 ```
