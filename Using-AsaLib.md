@@ -48,6 +48,30 @@ if (!bc.TryCompare(FirstRunId, SecondRunId))
 }
 else
 {
-    var results = bc.Results;
+    ConcurrentDictionary<(RESULT_TYPE, CHANGE_TYPE), ConcurrentQueue<CompareResult>> results = bc.Results;
 }
+```
+
+## Analyzing
+Analysis is performed on `CompareResult` objects.
+```
+Analyzer analyzer = new Analyzer(PLATFORM.WINDOWS, pathToAnalysisFile);
+
+if (analyzer.VerifyRules().Any()){
+   // Error With Rules
+}
+else {
+    foreach (var key in bc.Results.Keys)
+    {
+        if (bc.Results[key] is ConcurrentQueue<CompareResult> queue)
+        {
+            Parallel.ForEach(queue, (res) =>
+            {
+                res.Rules = analyzer.Analyze(res);
+                res.Analysis = res.Rules.Max(x => x.Flag);
+            });
+        }
+    }
+}
+
 ```
