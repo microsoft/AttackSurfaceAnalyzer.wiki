@@ -11,27 +11,27 @@ API Documentation is available at [https://microsoft.github.io/AttackSurfaceAnal
 # Using AsaLib
 
 Setting up for using the database (optional)
-```
+```csharp
 DatabaseManager.Setup(dbPath);
 ```
 For logging messages (optional)
-```
+```csharp
 Logger.Setup(false, true);
 Strings.Setup();
 ```
 Disable telemetry (optional)
-```
+```csharp
 AsaTelemetry.Setup(test: true);
 ```
 ## Collecting
 You can perform collection and get the results in memory.
-```
+```csharp
 var cc = new CertificateCollector();
 cc.Execute();
 ConcurrentQueue<CollectObject> results = cc.Results;
 ```
 You can also choose to write the results to the database.
-```
+```csharp
 cc.Results.AsParallel().ForAll(x => DatabaseManager.Write(x, FirstRunId));
 while (DatabaseManager.HasElements)
 {
@@ -40,7 +40,7 @@ while (DatabaseManager.HasElements)
 ```
 ## Comparing
 From the database
-```
+```csharp
 BaseCompare bc = new BaseCompare();
 if (!bc.TryCompare(FirstRunId, SecondRunId))
 {
@@ -52,7 +52,7 @@ else
 }
 ```
 From memory
-```
+```csharp
 IEnumerable<(CollectObject,string)> DifferentItems = ...
 IEnumerable<(CollectObject,CollectObject)> ModifiedItems = ...
 
@@ -64,7 +64,7 @@ ConcurrentDictionary<(RESULT_TYPE, CHANGE_TYPE), ConcurrentQueue<CompareResult>>
 
 ## Analyzing
 Analysis is performed on `CompareResult` objects.
-```
+```csharp
 BaseCompare bc = new BaseCompare();
 bc.Compare(DifferentItems,ModifiedItems,FirstRunId,SecondRunId);
 
