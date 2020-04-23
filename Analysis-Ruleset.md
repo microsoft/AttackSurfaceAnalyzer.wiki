@@ -16,7 +16,7 @@ Rules are defined in a JSON file provided by the user or embedded in the build. 
 
 This is a simple `analyses.json` file with a single rule.
 
-```
+```json
 {
   "Rules": [
     {
@@ -142,7 +142,7 @@ This is an example of a simple rule which flags open ports below 1024.
 ```
 ## Rule With Expression
 This is an example of a more complicated rule which uses an `OR` based `Expression` in order to match the hosts file on Windows, Linux and Mac systems with one rule.
-```
+```json
 {
       "Name": "Modified Hosts File",
       "Description": "Flag when the hosts file is modified.",
