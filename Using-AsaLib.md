@@ -44,7 +44,7 @@ if (!bc.TryCompare(FirstRunId, SecondRunId))
 }
 else
 {
-    ConcurrentDictionary<(RESULT_TYPE, CHANGE_TYPE), ConcurrentQueue<CompareResult>> results = bc.Results;
+    ConcurrentDictionary<(RESULT_TYPE, CHANGE_TYPE), List<CompareResult>> results = bc.Results;
 }
 ```
 From memory
@@ -55,7 +55,7 @@ IEnumerable<CollectObject> SecondRunItems = collector2.Results;
 BaseCompare bc = new BaseCompare();
 bc.Compare(FirstRunItems,FirstRunItems,FirstRunId,SecondRunId);
 
-ConcurrentDictionary<(RESULT_TYPE, CHANGE_TYPE), ConcurrentQueue<CompareResult>> results = bc.Results;
+ConcurrentDictionary<(RESULT_TYPE, CHANGE_TYPE), List<CompareResult>> results = bc.Results;
 ```
 
 ## Analyzing
@@ -72,7 +72,7 @@ if (analyzer.VerifyRules().Any()){
 else {
     foreach (var key in bc.Results.Keys)
     {
-        if (bc.Results[key] is ConcurrentQueue<CompareResult> queue)
+        if (bc.Results[key] is List<CompareResult> queue)
         {
             Parallel.ForEach(queue, (res) =>
             {
