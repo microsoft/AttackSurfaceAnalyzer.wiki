@@ -28,15 +28,11 @@ You can perform collection and get the results in memory.
 ```csharp
 var cc = new CertificateCollector();
 cc.Execute();
-ConcurrentQueue<CollectObject> results = cc.Results;
+List<CollectObject> results = cc.Results;
 ```
 You can also choose to write the results to the database.
 ```csharp
 cc.Results.AsParallel().ForAll(x => DatabaseManager.Write(x, FirstRunId));
-while (DatabaseManager.HasElements)
-{
-    Thread.Sleep(1);
-}
 ```
 ## Comparing
 From the database
