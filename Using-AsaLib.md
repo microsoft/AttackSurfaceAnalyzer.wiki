@@ -49,11 +49,11 @@ else
 ```
 From memory
 ```csharp
-IEnumerable<(CollectObject,string)> DifferentItems = ...
-IEnumerable<(CollectObject,CollectObject)> ModifiedItems = ...
+IEnumerable<CollectObject> FirstRunItems = collector1.Results;
+IEnumerable<CollectObject> SecondRunItems = collector2.Results;
 
 BaseCompare bc = new BaseCompare();
-bc.Compare(DifferentItems,ModifiedItems,FirstRunId,SecondRunId)
+bc.Compare(FirstRunItems,FirstRunItems,FirstRunId,SecondRunId);
 
 ConcurrentDictionary<(RESULT_TYPE, CHANGE_TYPE), ConcurrentQueue<CompareResult>> results = bc.Results;
 ```
