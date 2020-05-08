@@ -38,6 +38,10 @@ Note that the database writes asynchronously, so you should wait for it to compl
 ```csharp
 DatabaseManager.WaitUntilFlushed();
 ```
+If you want to save the data for later remember to commit:
+```csharp
+DatabaseManager.Commit();
+```
 ## Comparing
 From the database
 ```csharp
