@@ -34,6 +34,10 @@ You can also choose to write the results to the database.
 ```csharp
 cc.Results.AsParallel().ForAll(x => DatabaseManager.Write(x, FirstRunId));
 ```
+Note that the database writes asynchronously, so you should wait for it to complete:
+```csharp
+DatabaseManager.WaitUntilFlushed();
+```
 ## Comparing
 From the database
 ```csharp
