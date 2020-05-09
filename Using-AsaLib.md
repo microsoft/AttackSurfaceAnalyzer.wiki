@@ -30,29 +30,24 @@ var cc = new CertificateCollector();
 cc.Execute();
 List<CollectObject> results = cc.Results;
 ```
-You can also choose to write the results to the database.
+You can also choose to write the results to the database. Note that the database writes asynchronously, you can use `WaitUntilFlushed()` to sleep the main thread until the queue has been flushed.
 ```csharp
+DatabaseManager.BeginTransaction();
 cc.Results.AsParallel().ForAll(x => DatabaseManager.Write(x, FirstRunId));
-```
-Note that the database writes asynchronously, so you should wait for it to complete:
-```csharp
 DatabaseManager.WaitUntilFlushed();
-```
-If you want to save the data for later remember to commit:
-```csharp
 DatabaseManager.Commit();
 ```
 ## Comparing
 From the database
 ```csharp
 BaseCompare bc = new BaseCompare();
-if (!bc.TryCompare(FirstRunId, SecondRunId))
+if (bc.TryCompare(FirstRunId, SecondRunId))
 {
-    // Error while comparing
+    ConcurrentDictionary<(RESULT_TYPE, CHANGE_TYPE), List<CompareResult>> results = bc.Results;
 }
 else
 {
-    ConcurrentDictionary<(RESULT_TYPE, CHANGE_TYPE), List<CompareResult>> results = bc.Results;
+    // There was some error while comparing
 }
 ```
 From memory
@@ -61,13 +56,13 @@ IEnumerable<CollectObject> FirstRunItems = collector1.Results;
 IEnumerable<CollectObject> SecondRunItems = collector2.Results;
 
 BaseCompare bc = new BaseCompare();
-bc.Compare(FirstRunItems,FirstRunItems,FirstRunId,SecondRunId);
+bc.Compare(FirstRunItems, FirstRunItems, FirstRunId, SecondRunId);
 
 ConcurrentDictionary<(RESULT_TYPE, CHANGE_TYPE), List<CompareResult>> results = bc.Results;
 ```
 
 ## Analyzing
-Analysis is performed on `CompareResult` objects.
+Analysis is performed on `CompareResult` objects from Comparing, the code below updates the `CompareResult`s with their analysis status in place.
 ```csharp
 BaseCompare bc = new BaseCompare();
 bc.Compare(DifferentItems,ModifiedItems,FirstRunId,SecondRunId);
@@ -82,7 +77,7 @@ else {
     {
         if (bc.Results[key] is List<CompareResult> queue)
         {
-            Parallel.ForEach(queue, (res) =>
+            queue.AsParallel().ForAll(res =>
             {
                 res.Rules = analyzer.Analyze(res);
                 res.Analysis = res.Rules.Max(x => x.Flag);
@@ -90,5 +85,4 @@ else {
         }
     }
 }
-
 ```
