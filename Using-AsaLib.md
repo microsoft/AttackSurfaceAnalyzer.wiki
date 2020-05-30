@@ -10,35 +10,62 @@ API Documentation is available at [https://microsoft.github.io/AttackSurfaceAnal
 
 # Using AsaLib
 
-Setting up for using the database (optional)
+### Setting up for using the database (optional)
 ```csharp
 DatabaseManager.Setup(dbPath);
 ```
-For logging messages (optional)
+### For logging messages (optional)
 ```csharp
 Logger.Setup(false, true);
 Strings.Setup();
 ```
-Disable telemetry (optional)
+### Disable telemetry (optional)
 ```csharp
 AsaTelemetry.Setup(test: true);
 ```
 ## Collecting
-You can perform collection and get the results in memory.
+
+### Collecting using a Delegate (recommended)
+You can provide your own Change Handler that will be called on every CollectObject discovered by the Collector.
+
+```csharp
+ConcurrentStack<CollectObject> stack = new ConcurrentStack<CollectObject>();
+
+void MyFunction(CollectObject collectObject) { 
+    // Do something with each CollectObject
+    // For example, print it out and put it on a stack
+    Console.WriteLine($"Found {collectObject.Identity}");
+    stack.Push(collectObject);
+}
+
+var cc = new CertificateCollector(changeHandler: collectObject => MyFunction(collectObject));
+cc.Execute();
+```
+
+### In-Memory
+You can also perform collections and store the results in the Collector.  
+
+For larger collections, for example, full File System or Registry collections, this will consume large amounts of memory.  If you can perform actions as results are processed, you should use the Delegate declaration available for each Collector instead.
 ```csharp
 var cc = new CertificateCollector();
 cc.Execute();
-List<CollectObject> results = cc.Results;
+ConcurrentStack<CollectObject> results = cc.Results;
 ```
-You can also choose to write the results to the database. Note that the database writes asynchronously, you can use `WaitUntilFlushed()` to sleep the main thread until the queue has been flushed.
+
+### Collecting using the ASA Database API
+You can also choose to write the results to the database. 
+
+The call to `DatabaseManager.Write` actually adds the result into a queue to be written asynchronously. You must ensure that all results have been written before Committing the results to the database.  You can use `WaitUntilFlushed()` to sleep the main thread until the queue has been flushed.
 ```csharp
-DatabaseManager.BeginTransaction();
-cc.Results.AsParallel().ForAll(x => DatabaseManager.Write(x, FirstRunId));
+var cc = new CertificateCollector(changeHandler: collectObject => DatabaseManager.Write(collectObject, RunId));
+cc.Execute();
+
 DatabaseManager.WaitUntilFlushed();
 DatabaseManager.Commit();
 ```
+
 ## Comparing
-From the database
+### From the database
 ```csharp
 BaseCompare bc = new BaseCompare();
 if (bc.TryCompare(FirstRunId, SecondRunId))
@@ -50,10 +77,10 @@ else
     // There was some error while comparing
 }
 ```
-From memory
+### From memory
 ```csharp
-IEnumerable<CollectObject> FirstRunItems = collector1.Results;
-IEnumerable<CollectObject> SecondRunItems = collector2.Results;
+IEnumerable<CollectObject> FirstRunItems; // Your results from the first collection
+IEnumerable<CollectObject> SecondRunItems; // Your results from the second collection
 
 BaseCompare bc = new BaseCompare();
 bc.Compare(FirstRunItems, FirstRunItems, FirstRunId, SecondRunId);
@@ -62,7 +89,7 @@ ConcurrentDictionary<(RESULT_TYPE, CHANGE_TYPE), List<CompareResult>> results = 
 ```
 
 ## Analyzing
-Analysis is performed on `CompareResult` objects from Comparing, the code below updates the `CompareResult`s with their analysis status in place.
+Analysis is performed on `CompareResult` objects from `BaseCompare.Compare`.  The sample code below updates the `CompareResult`s with their analysis status in place.
 ```csharp
 BaseCompare bc = new BaseCompare();
 bc.Compare(DifferentItems,ModifiedItems,FirstRunId,SecondRunId);
