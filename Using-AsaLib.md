@@ -28,7 +28,9 @@ AsaTelemetry.Setup(test: true);
 Collecting gathers the current state of the system.
 
 ### Collecting using a Delegate (recommended)
-You can provide your own Change Handler that will be called on every CollectObject discovered by the Collector.
+The recommended use pattern is to provide your own Change Handler that will be called on every CollectObject discovered by the Collector.  
+
+If you collect using a delegate the results will not be populated in the Results field of the Collector (thus reducing memory usage).
 
 ```csharp
 ConcurrentStack<CollectObject> stack = new ConcurrentStack<CollectObject>();
