@@ -57,7 +57,8 @@ You can also choose to write the results to the database.
 
 The call to `DatabaseManager.Write` actually adds the result into a queue to be written asynchronously. You must ensure that all results have been written before Committing the results to the database.  You can use `WaitUntilFlushed()` to sleep the main thread until the queue has been flushed.
 ```csharp
-var cc = new CertificateCollector(changeHandler: collectObject => DatabaseManager.Write(collectObject, RunId));
+var cc = new CertificateCollector(
+    changeHandler: collectObject => DatabaseManager.Write(collectObject, RunId));
 cc.Execute();
 
 DatabaseManager.WaitUntilFlushed();
