@@ -25,6 +25,8 @@ AsaTelemetry.Setup(test: true);
 ```
 ## Collecting
 
+Collecting gathers the current state of the system.
+
 ### Collecting using a Delegate (recommended)
 You can provide your own Change Handler that will be called on every CollectObject discovered by the Collector.
 
@@ -63,6 +65,30 @@ cc.Execute();
 
 DatabaseManager.WaitUntilFlushed();
 DatabaseManager.Commit();
+```
+
+## Monitoring
+
+Monitoring gathers changes as they happen, but does not gather an underlying snapshot of the system.
+
+### Monitoring the File System
+```csharp
+void PrintFileName(FileMonitorObject fmo)
+{
+    Console.WriteLine($"{fmo.NotifyFilters} type change was detected on {fmo.Path}");
+}
+
+MonitorCommandOptions opts = new MonitorCommandOptions() 
+{ 
+    MonitoredDirectories = "paths/to/monitor,separated/by/commas"
+}
+
+var monitor = new FileSystemMonitor(opts, x => PrintFileName(x)));
+monitor.StartRun();
+
+// Behavior under test
+
+monitor.StopRun();
 ```
 
 ## Comparing
