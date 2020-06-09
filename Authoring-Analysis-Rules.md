@@ -69,7 +69,12 @@ A `Rule` contains
 * an optional list of `Platforms` to restrict the rule to ([PLATFORM](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.PLATFORM.html))
 * an optional list of `ChangeTypes` to restrict the rule to ([CHANGE_TYPE](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.CHANGE_TYPE.html))
 
-A `Rule` matches a collected Object when the Object is of the specified `ResultType`, AND (the rule has no `Clauses` OR (the rule has no `Expression` AND all its `Clauses` are true) OR the evaluation of the `Expression` is true).
+## Rule matching
+A `Rule` matches an Object when:
+* The Object's type maps to the specified `ResultType` AND any of
+    1. the rule has no `Clauses` 
+    2. the rule has no `Expression` AND all its `Clauses` are true
+    3. the evaluation of the `Expression` is true
 
 ## Flags
 
