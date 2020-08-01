@@ -181,7 +181,7 @@ This is an example of a more complicated rule which uses an `OR` based `Expressi
 ```
 
 # For ASA 2.3
-Starting with ASA 2.3 we use the [Object Analysis Toolkit](https://github.com/microsoft/OAT) library, which was originally developed as the Analyzer engine in ASA.  The main user facing change is the changes to the Operation enum.
+Starting with ASA 2.3 we use the [Object Analysis Toolkit](https://github.com/microsoft/OAT) library, which was originally developed as the Analyzer engine in ASA.  The main user facing change is the changes to the Operation enum.  If you have custom rules written for ASA 2.2 they will need to be slightly modified for 2.3.
 
 ## Operation Enum Changes
 
