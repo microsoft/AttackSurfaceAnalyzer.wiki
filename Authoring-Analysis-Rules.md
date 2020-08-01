@@ -312,7 +312,7 @@ This is an example of a simple rule which flags open ports below 1024.
       "Clauses": [
         {
           "Field": "port",
-          "Operation": "LT",
+          "Operation": "LessThan",
           "Data": [
             "1024"
           ]
@@ -336,7 +336,7 @@ This is an example of a more complicated rule which uses an `OR` based `Expressi
         {
           "Label": "WINDOWS",
           "Field": "Path",
-          "Operation": "REGEX",
+          "Operation": "Regex",
           "Data": [
             "[A-Z]:\\\\Windows\\\\System32\\\\drivers\\\\etc\\\\hosts"
           ]
@@ -344,7 +344,7 @@ This is an example of a more complicated rule which uses an `OR` based `Expressi
         {
           "Label": "NIX",
           "Field": "Path",
-          "Operation": "EQ",
+          "Operation": "Equals",
           "Data": [
             "/etc/hosts"
           ]
