@@ -181,6 +181,7 @@ This is an example of a more complicated rule which uses an `OR` based `Expressi
 ```
 
 # For ASA 2.3
+Starting with ASA 2.3 we use the [Object Analysis Toolkit](https://github.com/microsoft/OAT) library.
 ##  Default Rules
 
 Attack Surface Analyzer comes with a default set of rules you can view [here](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/main/analyses.json).
