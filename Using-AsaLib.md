@@ -122,10 +122,10 @@ Analysis is performed on `CompareResult` objects from `BaseCompare.Compare`.  Th
 ```csharp
 BaseCompare bc = new BaseCompare();
 bc.Compare(DifferentItems,ModifiedItems,FirstRunId,SecondRunId);
+IEnumerable<Rule> rules; // Your rules
+var analyzer = new AsaAnalyzer();
 
-Analyzer analyzer = new Analyzer(PLATFORM.WINDOWS, pathToAnalysisFile);
-
-if (analyzer.VerifyRules().Any()){
+if (analyzer.EnumerateRuleIssues(rules).Any()){
    // Error With Rules
 }
 else {
@@ -135,7 +135,7 @@ else {
         {
             queue.AsParallel().ForAll(res =>
             {
-                res.Rules = analyzer.Analyze(res);
+                res.Rules = analyzer.Analyze(rules, res);
                 res.Analysis = res.Rules.Max(x => x.Flag);
             });
         }
