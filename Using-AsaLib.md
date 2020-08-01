@@ -112,7 +112,7 @@ IEnumerable<CollectObject> FirstRunItems; // Your results from the first collect
 IEnumerable<CollectObject> SecondRunItems; // Your results from the second collection
 
 BaseCompare bc = new BaseCompare();
-bc.Compare(FirstRunItems, FirstRunItems, FirstRunId, SecondRunId);
+bc.TryCompare(FirstRunItems, FirstRunItems, FirstRunId, SecondRunId);
 
 ConcurrentDictionary<(RESULT_TYPE, CHANGE_TYPE), List<CompareResult>> results = bc.Results;
 ```
@@ -121,7 +121,7 @@ ConcurrentDictionary<(RESULT_TYPE, CHANGE_TYPE), List<CompareResult>> results = 
 Analysis is performed on `CompareResult` objects from `BaseCompare.Compare`.  The sample code below updates the `CompareResult`s with their analysis status in place.
 ```csharp
 BaseCompare bc = new BaseCompare();
-bc.Compare(DifferentItems,ModifiedItems,FirstRunId,SecondRunId);
+bc.TryCompare(DifferentItems,ModifiedItems,FirstRunId,SecondRunId);
 IEnumerable<Rule> rules; // Your rules
 var analyzer = new AsaAnalyzer();
 
