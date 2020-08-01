@@ -183,6 +183,30 @@ This is an example of a more complicated rule which uses an `OR` based `Expressi
 # For ASA 2.3
 Starting with ASA 2.3 we use the [Object Analysis Toolkit](https://github.com/microsoft/OAT) library, which was originally developed as the Analyzer engine in ASA.  The main user facing change is the changes to the Operation enum.
 
+## Operation Enum Changes
+
+The `Operation` Enum previous to 2.3 was called `OPERATION` and the earlier values map to new values like this:
+
+```
+CUSTOM => Custom
+REGEX => Regex
+EQUALS => Equals
+LT => LessThan
+GT => GreaterThan
+CONTAINS => Contains
+WAS_MODIFIED => WasModified
+ENDS_WITH => EndsWith
+STARTS_WITH => StartsWith
+CONTAINS_ANY => ContainsAny
+IS_NULL => IsNull
+IS_TRUE => IsTrue
+IS_BEFORE => IsBefore
+IS_AFTER => IsAfter
+IS_EXPIRED => IsExpired
+CONTAINS_KEY => ContainsKey
+```
+
+
 ##  Default Rules
 
 Attack Surface Analyzer comes with a default set of rules you can view [here](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/main/analyses.json).
