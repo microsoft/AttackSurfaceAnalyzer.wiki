@@ -14,7 +14,7 @@ Attack Surface Analyzer comes with a default set of rules you can view [here](ht
 
 # Specifying Rules
 
-Rules are defined in a JSON file provided by the user or embedded in the build.  The Rules file is Deserialized into a [RuleFile](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.RuleFile.html) Object and processed by the Analysis engine against each object with a matching [Result Type](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.RESULT_TYPE.html).
+Rules are defined in a JSON file provided by the user or embedded in the build.  The Rules file is Deserialized into a [RuleFile](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/release/v2.2/Lib/Objects/RuleFile.cs) Object and processed by the Analysis engine against each object with a matching [Result Type](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/release/v2.2/Lib/Objects/Types.cs).
 
 This is a simple `analyses.json` file with a single rule.
 
@@ -53,7 +53,7 @@ This is a simple `analyses.json` file with a single rule.
 
 ## Rules
 
-The Rules section is a List of [Rules](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.Rule.html). If no Rules are present, only the DefaultLevels (if present) will be applied.
+The Rules section is a List of [Rules](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/release/v2.2/Lib/Objects/Rule.cs). If no Rules are present, only the DefaultLevels (if present) will be applied.
 
 ## DefaultLevels
 
@@ -64,12 +64,12 @@ The DefaultLevels, if present, override the hardcoded default information level 
 A `Rule` contains 
 * a `Flag` ([ANALYSIS_RESULT_TYPE](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.ANALYSIS_RESULT_TYPE.html))
 * a `Name`
-* a `ResultType` ([RESULT_TYPE](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.RESULT_TYPE.html) specifying a [CollectObject](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.CollectObject.html) type the Rule should apply to)
+* a `ResultType` ([RESULT_TYPE](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/release/v2.2/Lib/Objects/Types.cs) specifying a [CollectObject](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/release/v2.2/Lib/Objects/CollectObject.cs) type the Rule should apply to)
 * an optional `Description`
-* an optional list of 0 or more `Clauses` ([Clause](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.Clause.html))
+* an optional list of 0 or more `Clauses` ([Clause](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/release/v2.2/Lib/Objects/Clause.cs))
 * an optional boolean `Expression`
-* an optional list of `Platforms` to restrict the rule to ([PLATFORM](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.PLATFORM.html))
-* an optional list of `ChangeTypes` to restrict the rule to ([CHANGE_TYPE](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.CHANGE_TYPE.html))
+* an optional list of `Platforms` to restrict the rule to ([PLATFORM](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/release/v2.2/Lib/Objects/Types.cs))
+* an optional list of `ChangeTypes` to restrict the rule to ([CHANGE_TYPE](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/release/v2.2/Lib/Objects/Types.cs))
 
 ## Rule matching
 A `Rule` matches an Object when:
@@ -80,7 +80,7 @@ A `Rule` matches an Object when:
 
 ## Flags
 
-The Flag levels are defined in [ANALYSIS_RESULT_TYPE](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.ANALYSIS_RESULT_TYPE.html).  Results will be flagged with the most severe flag of any of the rules applied to them.
+The Flag levels are defined in [ANALYSIS_RESULT_TYPE](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/release/v2.2/Lib/Objects/Types.cs).  Results will be flagged with the most severe flag of any of the rules applied to them.
 
 Flag levels in increasing order of severity are:
 ```
@@ -95,8 +95,8 @@ FATAL
 ## Clause Basics
 
 A `Clause` contains:
-* An `Operation` ([OPERATION](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.OPERATION.html))
-* A `Field` that the Clause applies to.  Any Public Property or Sub-property of Any Object which inherits from [CollectObject](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.CollectObject.html).
+* An `Operation` ([OPERATION](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/release/v2.2/Lib/Objects/Types.cs))
+* A `Field` that the Clause applies to.  Any Public Property or Sub-property of Any Object which inherits from [CollectObject](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/release/v2.2/Lib/Objects/CollectObject.cs).
 * An optional `Label` (required if using an `Expression` in the associated `Rule`). The Label may contain any characters other than spaces and parenthesis.
 * An optional List, `Data` as appropriate depending on the `Operation`.
 * An optional Dictionary, `DictData` as appropriate depending on the `Operation`.
@@ -112,7 +112,7 @@ FOO AND BAR
 FOO OR BAR NAND BAZ (BAT123 XOR $B@A%N)
 ```
 
-Expressions can be created using any of the standard [boolean operators](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.BOOL_OPERATOR.html) in addition to parenthesis.
+Expressions can be created using any of the standard [boolean operators](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/release/v2.2/Lib/Objects/Types.cs) in addition to parenthesis.
 ```
 OR
 AND
@@ -125,7 +125,7 @@ NOT
 To verify your rules run `asa verify-rules --AnalysisFile path/to/file.json`.  You should receive a list of any found issues in your rule definitions.
 
 # Rule Examples
-The following examples are JSON snippets from the [default](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/master/analyses.json) ruleset.
+The following examples are JSON snippets from the [default](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/release/v2.2/analyses.json) ruleset.
 
 ## Simple Rule
 This is an example of a simple rule which flags open ports below 1024.
@@ -210,10 +210,9 @@ CONTAINS_KEY => ContainsKey
 ##  Default Rules
 
 Attack Surface Analyzer comes with a default set of rules you can view [here](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/main/analyses.json).
-
 # Specifying Rules
 
-Rules are defined in a JSON file provided by the user or embedded in the build.  The Rules file is Deserialized into a [RuleFile](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.RuleFile.html) Object and processed by the Analysis engine against each object with a matching [Result Type](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.RESULT_TYPE.html).
+Rules are defined in a JSON file provided by the user or embedded in the build.  The Rules file is Deserialized into a [RuleFile](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/main/Lib/Objects/RuleFile.cs) Object and processed by the Analysis engine against each object with a matching [Result Type](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/6dcf1990316c0c0ef5ac6f42dbc1939879b7b365/Lib/Objects/Types.cs#L207).
 
 This is a simple `analyses.json` file with a single rule.
 
@@ -228,7 +227,7 @@ This is a simple `analyses.json` file with a single rule.
       "Clauses": [
         {
           "Field": "port",
-          "Operation": "LessThan",
+          "Operation": "LT",
           "Data": [
             "1024"
           ]
@@ -252,7 +251,7 @@ This is a simple `analyses.json` file with a single rule.
 
 ## Rules
 
-The Rules section is a List of [Rules](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.Rule.html). If no Rules are present, only the DefaultLevels (if present) will be applied.
+The Rules section is a List of [ASA Rules](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/main/Lib/Objects/AsaRule.cs) which derive from [OAT Rule](https://github.com/microsoft/OAT/blob/main/OAT/Rule.cs). If no Rules are present, only the DefaultLevels (if present) will be applied.
 
 ## DefaultLevels
 
@@ -261,14 +260,14 @@ The DefaultLevels, if present, override the hardcoded default information level 
 # Rule Basics
 
 A `Rule` contains 
-* a `Flag` ([ANALYSIS_RESULT_TYPE](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.ANALYSIS_RESULT_TYPE.html))
+* a `Flag` ([ANALYSIS_RESULT_TYPE](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/6dcf1990316c0c0ef5ac6f42dbc1939879b7b365/Lib/Objects/Types.cs#L48))
 * a `Name`
-* a `ResultType` ([RESULT_TYPE](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.RESULT_TYPE.html) specifying a [CollectObject](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.CollectObject.html) type the Rule should apply to)
+* a `ResultType` ([RESULT_TYPE](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/6dcf1990316c0c0ef5ac6f42dbc1939879b7b365/Lib/Objects/Types.cs#L207) specifying a [CollectObject](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/main/Lib/Objects/CollectObject.cs) type the Rule should apply to)
 * an optional `Description`
 * an optional list of 0 or more `Clauses` ([Clause](https://github.com/microsoft/OAT/blob/main/OAT/Clause.cs))
 * an optional boolean `Expression`
-* an optional list of `Platforms` to restrict the rule to ([PLATFORM](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.PLATFORM.html))
-* an optional list of `ChangeTypes` to restrict the rule to ([CHANGE_TYPE](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.CHANGE_TYPE.html))
+* an optional list of `Platforms` to restrict the rule to ([PLATFORM](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/6dcf1990316c0c0ef5ac6f42dbc1939879b7b365/Lib/Objects/Types.cs#L196))
+* an optional list of `ChangeTypes` to restrict the rule to ([CHANGE_TYPE](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/6dcf1990316c0c0ef5ac6f42dbc1939879b7b365/Lib/Objects/Types.cs#L109))
 
 ## Rule matching
 A `Rule` matches an Object when:
@@ -279,7 +278,7 @@ A `Rule` matches an Object when:
 
 ## Flags
 
-The Flag levels are defined in [ANALYSIS_RESULT_TYPE](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Types.ANALYSIS_RESULT_TYPE.html).  Results will be flagged with the most severe flag of any of the rules applied to them.
+The Flag levels are defined in [ANALYSIS_RESULT_TYPE](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/6dcf1990316c0c0ef5ac6f42dbc1939879b7b365/Lib/Objects/Types.cs#L48).  Results will be flagged with the most severe flag of any of the rules applied to them.
 
 Flag levels in increasing order of severity are:
 ```
@@ -295,7 +294,7 @@ FATAL
 
 A `Clause` contains:
 * An `Operation` ([Operation](https://github.com/microsoft/OAT/blob/main/OAT/Operation.cs))
-* A `Field` that the Clause applies to.  Any Public Property or Sub-property of Any Object which inherits from [CollectObject](https://microsoft.github.io/AttackSurfaceAnalyzer/api/AttackSurfaceAnalyzer.Objects.CollectObject.html).
+* A `Field` that the Clause applies to.  Any Public Property or Sub-property of Any Object which inherits from [CollectObject](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/main/Lib/Objects/CollectObject.cs).
 * An optional `Label` (required if using an `Expression` in the associated `Rule`). The Label may contain any characters other than spaces and parenthesis.
 * An optional List, `Data` as appropriate depending on the `Operation`.
 * An optional Dictionary, `DictData` as appropriate depending on the `Operation`.
