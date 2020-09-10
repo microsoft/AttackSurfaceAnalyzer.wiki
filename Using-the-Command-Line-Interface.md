@@ -20,7 +20,7 @@ Perform the system operations (for example, software install) that you would lik
 ### Second Collection
 Run a second collection using the same options you used for the first collection.
 
-`asa collect -a`
+`asa collect -your --opts-here`
 
 ### Analysis
 This will compare the latest two runs using the default ruleset and output a JSON report with the results.
