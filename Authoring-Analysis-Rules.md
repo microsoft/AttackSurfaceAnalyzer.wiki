@@ -122,7 +122,7 @@ XOR
 NOT
 ```
 # Verifying Your Rules
-To verify your rules run `asa verify-rules --AnalysisFile path/to/file.json`.  You should receive a list of any found issues in your rule definitions.
+To verify your rules run `asa verify --AnalysisFile path/to/file.json`.  You should receive a list of any found issues in your rule definitions.
 
 # Rule Examples
 The following examples are JSON snippets from the [default](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/release/v2.2/analyses.json) ruleset.
@@ -320,7 +320,7 @@ XOR
 NOT
 ```
 # Verifying Your Rules
-To verify your rules run `asa verify-rules --AnalysisFile path/to/file.json`.  You should receive a list of any found issues in your rule definitions.
+To verify your rules run `asa verify --AnalysisFile path/to/file.json`.  You should receive a list of any found issues in your rule definitions.
 
 # Rule Examples
 The following examples are JSON snippets from the [default](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/master/analyses.json) ruleset.
