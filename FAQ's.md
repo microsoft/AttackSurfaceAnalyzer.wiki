@@ -9,7 +9,7 @@
 Attack Surface Analyzer 1.0 is no longer distributed by Microsoft. 
 
 ## Windows Defender is consuming a lot of CPU when running ASA
-You can add an exclusion in Windows Defender.  First open the "Windows Security" application, Navigate to "Virus & Threat Protection", "Manage Settings", "Add or remove exclusions", and then add an exclusion for "C:\Fully\Specified\Path\To\Asa.exe".
+You can add an exclusion in Windows Defender.  First open the "Windows Security" application, Navigate to "Virus & Threat Protection", "Manage Settings", "Add or remove exclusions", and then add a "Process" exclusion for "C:\Full\Path\To\Asa.exe".
 
 See: https://support.microsoft.com/en-us/topic/how-to-add-a-file-type-or-process-exclusion-to-windows-security-e524cbc2-3975-63c2-f9d1-7c2eb5331e53
 
