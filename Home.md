@@ -76,6 +76,8 @@ Follow the same general baseline and product snapshot procedures for the GUI app
 ## Performance Considerations
 Note that analyzer has high CPU and disk I/O demands, and may take a considerable amount of time to complete. Analyses should never be run on live production servers since it can severely degrade the performance of the system.
 
+If you are scanning system components on Windows you may notice significantly degraded performance with Defender.  This entry in the FAQ provides a potential workaround: https://github.com/microsoft/AttackSurfaceAnalyzer/wiki/FAQ's#windows-defender-is-consuming-a-lot-of-cpu-when-running-asa
+
 ## System Requirements
 
 ### Operating System Support
