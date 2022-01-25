@@ -6,7 +6,7 @@
 
 ## Can I still access the Attack Surface Analyzer 1.0 (classic) version of the tool?
 
-It is no longer distributed by Microsoft. 
+Attack Surface Analyzer 1.0 is no longer distributed by Microsoft. 
 
 ## Windows Defender is consuming a lot of CPU when running ASA
 You can add an exclusion in Windows Defender.  First open the "Windows Security" application, Navigate to "Virus & Threat Protection", "Manage Settings", "Add or remove exclusions", and then add an exclusion for "asa.exe".
