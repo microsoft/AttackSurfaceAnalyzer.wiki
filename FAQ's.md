@@ -1,7 +1,7 @@
 # Quick Hits
-* Attack Surface Analyzer requires administrator privileges to accurately gather system data.
-* The tool has high CPU and memory demands, and may take a considerable amount of time to complete depending on the collectors run and scope of data available on the system. 
-* Analyses should never be run on live production servers since it can severely degrade the performance of the system. 
+* Attack Surface Analyzer requires administrator privileges to run some collectors.  If you do not run Attack Surface Analyzer as administrator/root it will make a best effort to collect what it can.
+* The tool has high CPU and memory demands and may take a considerable amount of time to complete depending on the collectors run and the data available on the system.
+* Analyses should *never* be run on live production servers since it can severely degrade the performance of the system. 
 * The older classic version of the tool produced .cab files which are not compatible with this rewritten version which stores results in a local SQLite db file.
 
 ## Can I still access the Attack Surface Analyzer 1.0 (classic) version of the tool?
