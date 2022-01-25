@@ -9,7 +9,9 @@
 Attack Surface Analyzer 1.0 is no longer distributed by Microsoft. 
 
 ## Windows Defender is consuming a lot of CPU when running ASA
-You can add an exclusion in Windows Defender.  First open the "Windows Security" application, Navigate to "Virus & Threat Protection", "Manage Settings", "Add or remove exclusions", and then add an exclusion for "asa.exe".
+You can add an exclusion in Windows Defender.  First open the "Windows Security" application, Navigate to "Virus & Threat Protection", "Manage Settings", "Add or remove exclusions", and then add an exclusion for "C:\Fully\Specified\Path\To\Asa.exe".
+
+See: https://support.microsoft.com/en-us/topic/how-to-add-a-file-type-or-process-exclusion-to-windows-security-e524cbc2-3975-63c2-f9d1-7c2eb5331e53
 
 ## Why isn't Attack Surface Analyzer notarized for macOS?
 This is a current limitation of our build pipeline.  In the meantime you can build Attack Surface Analyzer from source or install the [.NET Core runtime](https://dotnet.microsoft.com/download) and run `dotnet tool install -g Microsoft.CST.AttackSurfaceAnalyzer.CLI` to add `asa` to your path.
