@@ -35,10 +35,10 @@ CONTAINS_KEY => ContainsKey
 
 ##  Default Rules
 
-Attack Surface Analyzer comes with a default set of rules you can view [here](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/main/analyses.json).
+Attack Surface Analyzer comes with a default set of rules you can view [here](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/release/v2.3/analyses.json).
 # Specifying Rules
 
-Rules are defined in a JSON file provided by the user or embedded in the build.  The Rules file is Deserialized into a [RuleFile](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/main/Lib/Objects/RuleFile.cs) Object and processed by the Analysis engine against each object with a matching [Result Type](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/6dcf1990316c0c0ef5ac6f42dbc1939879b7b365/Lib/Objects/Types.cs#L207).
+Rules are defined in a JSON file provided by the user or embedded in the build.  The Rules file is Deserialized into a [RuleFile](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/release/v2.3/Lib/Objects/RuleFile.cs) Object and processed by the Analysis engine against each object with a matching [Result Type](https://github.com/microsoft/AttackSurfaceAnalyzer/blob/6dcf1990316c0c0ef5ac6f42dbc1939879b7b365/Lib/Objects/Types.cs#L207).
 
 This is a simple `analyses.json` file with a single rule.
 
