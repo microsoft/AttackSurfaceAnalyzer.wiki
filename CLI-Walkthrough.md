@@ -11,6 +11,6 @@ This page has screenshots with a step-by-step demonstration for doing a simple f
 ![image](https://github.com/microsoft/AttackSurfaceAnalyzer/assets/98900/07863680-a8c7-43da-a482-53d579ef317d)
 5. View the sarif in the sarif viewer of your choice, for example, the [Sarif Web Component](https://microsoft.github.io/sarif-web-component/).
 ![image](https://github.com/microsoft/AttackSurfaceAnalyzer/assets/98900/f62ff88c-5f7c-47e8-b2e5-aefb1c0ac579)
-6. The default report includes changes to the system that did not match a rule, with their defeault severity level from the ruleset. To exclude those findings add `--disableimplicitfindings` like `asa export-collect --outputsarif --disableimplicitfindings`
+6. The default report includes changes to the system that did not match a rule, with their default severity level from the ruleset. To exclude those findings add `--disableimplicitfindings` like `asa export-collect --outputsarif --disableimplicitfindings`
 ![image](https://github.com/microsoft/AttackSurfaceAnalyzer/assets/98900/640d06c8-df0f-4889-b722-57e4d1294234)
 
