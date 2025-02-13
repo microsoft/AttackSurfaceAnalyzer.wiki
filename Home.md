@@ -73,6 +73,9 @@ The CLI version of the tool comes with built-in help using a help parameter i.e.
 
 Follow the same general baseline and product snapshot procedures for the GUI application.
 
+## Database Location
+ASA stores collected data in sqlite databases. By default, ASA uses multiple databases to improve multithreaded write performance. These are created in the current working directory and start with "asa.sqlite", the location can be specified either with filename or absolute path with the `--databasefilename` argument.
+
 ## Performance Considerations
 Note that analyzer has high CPU and disk I/O demands, and may take a considerable amount of time to complete. Analyses should never be run on live production servers since it can severely degrade the performance of the system.
 
