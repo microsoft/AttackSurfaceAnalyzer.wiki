@@ -77,7 +77,7 @@ Follow the same general baseline and product snapshot procedures for the GUI app
 During collection (and for analysis initiated via GUI), ASA stores data in local SqLite databases. By default, ASA uses multiple databases to improve multithreaded write performance. These are created in the current working directory and start with "asa.sqlite", the location can be specified either with filename or absolute path with the `--databasefilename` argument.
 
 ## Performance Considerations
-Note that analyzer has high CPU and disk I/O demands, and may take a considerable amount of time to complete. Analyses should never be run on live production servers since it can severely degrade the performance of the system.
+Note that analyzer has high CPU and disk I/O demands, and may take a considerable amount of time to complete. Analyses should never be run on live production servers since it can severely degrade the performance of the system and to get a comprehensive view of the system must run with elevated priviledges.
 
 If you are scanning system components on Windows you may notice significantly degraded performance with Defender.  This entry in the FAQ provides a potential workaround: https://github.com/microsoft/AttackSurfaceAnalyzer/wiki/FAQ's#windows-defender-is-consuming-a-lot-of-cpu-when-running-asa
 
