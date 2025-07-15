@@ -39,12 +39,12 @@ elements are collected in the baseline and subsequent scans.
 ## Installation
 
 ### Nuget Packages
-Attack Surface Analyzer is distributed on Nuget in [CLI](https://www.nuget.org/packages/Microsoft.CST.AttackSurfaceAnalyzer.CLI/) and [Library](https://www.nuget.org/packages/Microsoft.CST.AttackSurfaceAnalyzer/) form.
+Attack Surface Analyzer is distributed on Nuget in as a [CLI](https://www.nuget.org/packages/Microsoft.CST.AttackSurfaceAnalyzer.CLI/) and [Library](https://www.nuget.org/packages/Microsoft.CST.AttackSurfaceAnalyzer/).
 
-If you have .NET Core installed, you can install Attack Surface Analyzer with `dotnet tool install -g Microsoft.CST.AttackSurfaceAnalyzer.CLI`.
+The easiest way to get ASA running is to via the .NET SDK. With the .NET SDK installed, you can install Attack Surface Analyzer with `dotnet tool install -g Microsoft.CST.AttackSurfaceAnalyzer.CLI`.
 
 ### Binaries
-The application does not come with an installation program but binaries are provided with each release branch update for convenience and can be downloaded for immediate use or you may build the source code and run it.  Pre-built binaries are located under [releases](https://github.com/Microsoft/AttackSurfaceAnalyzer/releases).
+Standalone binaries are are also provided for convenience and can be downloaded from the [releases](https://github.com/Microsoft/AttackSurfaceAnalyzer/releases) page.
 
 ## Running ASA from the GUI
 
