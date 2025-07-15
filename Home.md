@@ -87,16 +87,7 @@ If you are scanning system components on Windows you may notice significantly de
 
 ASA is tested on Windows 10, Linux and MacOS systems.  No installed pre-requisites or redistributables are required, beyond those of .NET Core.
 
-Our core technologies are ASP.NET and .NET Core 3.1.  No other systems are tested at present but .NET Core is supported on the following versions of Windows:
-* Windows 7 SP1
-* Windows 8.1
-* Windows 10 Anniversary Update (version 1607) or later versions
-* Windows Server 2008 R2 SP1 (Full Server or Server Core)
-* Windows Server 2012 SP1 (Full Server or Server Core)
-* Windows Server 2012 R2 (Full Server or Server Core)
-* Windows Server 2016 or later versions (Full Server, Server Core, or Nano Server)
-
-Additional OS compatibility for .NET Core is located here https://github.com/dotnet/core/blob/master/release-notes/3.1/3.1-supported-os.md.
+Our core technologies are ASP.NET and .NET Core 8.0.  ASA generally works where .NET is supported. OS compatibility for .NET Core is located here https://github.com/dotnet/core/blob/main/release-notes/8.0/supported-os.md.
 
 ## For Users of Attack Surface Analyzer 1.0
 Note that .cab files generated from versions of Attack Surface Analyzer are not compatible with Attack Surface Analyzer 2. You will need to run a new baseline and product scan to perform the analysis. 
